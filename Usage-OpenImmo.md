@@ -252,8 +252,8 @@ protected static void write( Openimmo openimmo, File file )
 See a full example at [`OpenImmoWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/OpenImmoWritingExample.java).
 
 
-Migrating between different versions of the *OpenImmo* format
--------------------------------------------------------------
+Migrating between different *OpenImmo* versions
+-----------------------------------------------
 
 *OpenEstate-IO-OpenImmo* supports all versions of the *OpenImmo* format, that
 were ever released to public. The Java classes in the
@@ -264,9 +264,9 @@ If a document in *OpenImmo* format is imported in any desired version, a call to
 the `toObject()` function will **automatically update** the document to the
 latest version 1.2.7 before the Java object is created.
 
-In order to write a document in *OpenImmo* format with an earlier version then
-1.2.7, you can call the `downgrade()` function on the document before calling the
-`toXml()` function:
+In order to write a *OpenImmo* document with an earlier version then 1.2.7, you
+can call the `downgrade()` function on the document before calling the `toXml()`
+function:
 
 ```java
 protected static void write( Openimmo openimmo, File file, OpenImmoVersion version )

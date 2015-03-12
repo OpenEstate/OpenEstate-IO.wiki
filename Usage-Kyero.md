@@ -344,8 +344,8 @@ protected static void write( Root root, File file )
 See a full example at [`KyeroWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/KyeroWritingExample.java).
 
 
-Migrating between different versions of the *kyero.com* format
---------------------------------------------------------------
+Migrating between different *kyero.com* versions
+------------------------------------------------
 
 *OpenEstate-IO-Kyero* supports version 3 and 2.1 of the *kyero.com* format. The
 Java classes in the `org.openestate.io.kyero.xml` package are bound to version 3
@@ -355,9 +355,9 @@ If a document in *kyero.com* format is imported in any desired version, a call t
 the `toObject()` function will **automatically update** the document to the
 latest version 3 before the Java object is created.
 
-In order to write a document in *kyero.com* format with an earlier version then
-3, you can call the `downgrade()` function on the document before calling the
-`toXml()` function:
+In order to write a *kyero.com* document with an earlier version then 3, you can
+call the `downgrade()` function on the document before calling the `toXml()`
+function:
 
 ```java
 protected static void write( Root root, File file, KyeroVersion version )
