@@ -52,5 +52,4 @@ dependencies of your application.
 Happy coding
 ------------
 
-From now on you can use *OpenEstate-IO* within your application. Have a look at
-the [[usage page|Usage-in-General]] for some example code.
+From now on you can use *OpenEstate-IO* within your application.
