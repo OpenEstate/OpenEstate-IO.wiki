@@ -75,7 +75,7 @@ public static void main( String[] args )
 }
 ```
 
-See a full example at [`DaftIeReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/DaftIeReadingExample.java).
+See a full example at [`DaftIeReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC1/Examples/src/main/java/org/openestate/io/examples/DaftIeReadingExample.java).
 
 
 Accessing XML data in *daft.ie* format
@@ -244,7 +244,7 @@ protected static OverseasSaleAdType createAdForSale()
 }
 ```
 
-See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
+See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC1/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
 
 
 Writing XML in *daft.ie* format
@@ -275,4 +275,4 @@ protected static void write( Daft daft, File file )
 }
 ```
 
-See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
+See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC1/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
