@@ -16,16 +16,16 @@ we're providing a package, that contains all necessary files to work with
 After you've extracted the release package, you can find the following files and
 folders:
 
+-   `docs` folder contains documentations from the
+    [project wiki](https://github.com/OpenEstate/OpenEstate-IO/wiki)
+
+-   `javadoc` folder contains the complete API documentation of *OpenEstate-IO*
+
 -   `lib` folder contains compiled code, sources and javadocs of the
     *OpenEstate-IO* libraries
 
 -   `lib/3rdparty` folder contains compiled code, sources and javadocs of the
     dependencies
-
--   `javadoc` folder contains the complete API documentation of *OpenEstate-IO*
-
--   `docs` folder contains documentations from the
-    [project wiki](https://github.com/OpenEstate/OpenEstate-IO/wiki)
 
 -   `specs` folder contains specifications of the implemented formats
 
@@ -37,7 +37,7 @@ folders:
 
 -   `README-*.md` contains the readme of specific sub projects
 
--   `TERMS-OPENIMMO.md` contains a copy of the
+-   `TERMS-OpenImmo.md` contains a copy of the
     [terms of use by OpenImmo e.V.](http://openimmo.de/go.php/p/24/download.htm)
 
 
