@@ -30,8 +30,8 @@ The class `org.openestate.io.openimmo.OpenImmoUtils` provides a static
 `org.w3c.dom.Document` into a
 `org.openestate.io.openimmo.OpenImmoDocument`.
 
-The `createDocument()` function returns a either
-`org.openestate.io.openimmo.OpenImmoTransferDocument` or
+The `createDocument()` function returns either a
+`org.openestate.io.openimmo.OpenImmoTransferDocument` or a
 `org.openestate.io.openimmo.OpenImmoFeedbackDocument` - depending on the type of
 *OpenImmo* document.
 
