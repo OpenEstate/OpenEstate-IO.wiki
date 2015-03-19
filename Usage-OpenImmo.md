@@ -30,8 +30,8 @@ The class `org.openestate.io.openimmo.OpenImmoUtils` provides a static
 `org.w3c.dom.Document` into a
 `org.openestate.io.openimmo.OpenImmoDocument`.
 
-The `createDocument()` function returns a either
-`org.openestate.io.openimmo.OpenImmoTransferDocument` or
+The `createDocument()` function returns either a
+`org.openestate.io.openimmo.OpenImmoTransferDocument` or a
 `org.openestate.io.openimmo.OpenImmoFeedbackDocument` - depending on the type of
 *OpenImmo* document.
 
@@ -85,7 +85,7 @@ public static void main( String[] args )
 }
 ```
 
-See a full example at [`OpenImmoReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC1/Examples/src/main/java/org/openestate/io/examples/OpenImmoReadingExample.java).
+See a full example at [`OpenImmoReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/OpenImmoReadingExample.java).
 
 
 Accessing XML data in *OpenImmo* format
@@ -218,7 +218,7 @@ protected static Immobilie createImmobilie()
 }
 ```
 
-See a full example at [`OpenImmoWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC1/Examples/src/main/java/org/openestate/io/examples/OpenImmoWritingExample.java).
+See a full example at [`OpenImmoWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/OpenImmoWritingExample.java).
 
 
 Writing XML in *OpenImmo* format
@@ -249,7 +249,7 @@ protected static void write( Openimmo openimmo, File file )
 }
 ```
 
-See a full example at [`OpenImmoWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC1/Examples/src/main/java/org/openestate/io/examples/OpenImmoWritingExample.java).
+See a full example at [`OpenImmoWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/OpenImmoWritingExample.java).
 
 
 Migrating between different *OpenImmo* versions
