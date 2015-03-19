@@ -44,7 +44,7 @@ folders:
 Add dependencies to your application
 ------------------------------------
 
-You need to add `lib/OpenEstate-IO-Core-1.0-RC2.jar`, the library of the
+You need to add `lib/OpenEstate-IO-Core-1.0-SNAPSHOT.jar`, the library of the
 format you want to implement and the libraries from `lib/3rdparty/*.jar` to the
 dependencies of your application.
 
