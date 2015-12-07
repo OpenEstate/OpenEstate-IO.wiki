@@ -47,7 +47,7 @@ public static void main( String[] args )
       if (objectInfo==null) objectInfo = "???";
 
       // print object informations to console
-      LOGGER.info( "> found object '" + objectNr + "' "
+      System.out.println( "> found object '" + objectNr + "' "
         + "with title '" + objectInfo + "'" );
     }
   }
@@ -168,6 +168,10 @@ function, that finally writes the contents of the `WIS` object as XML into a
 `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.wis_it.WisItDocument;
+import org.openestate.io.wis_it.xml.WIS;
+
 protected static void write( WIS wis, File file )
 {
   try
@@ -177,8 +181,8 @@ protected static void write( WIS wis, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }

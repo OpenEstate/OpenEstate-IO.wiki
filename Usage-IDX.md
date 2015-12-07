@@ -261,20 +261,26 @@ The class `org.openestate.io.idx.IdxPrinter` provides a static
 `java.io.Writer`.
 
 ```java
+import java.io.File;
+import java.util.List;
+import org.apache.commons.io.IOUtils;
+import org.openestate.io.idx.IdxPrinter;
+import org.openestate.io.idx.IdxRecord;
+
 protected static void write( List<IdxRecord> records, File file )
 {
-  LOGGER.info( "writing document" );
+  System.out.println( "writing document" );
   IdxPrinter printer = null;
   try
   {
     printer = IdxPrinter.create( file );
     printer.printRecords( records );
-    LOGGER.info( "> written to: " + file.getAbsolutePath() );
+    System.out.println( "> written to: " + file.getAbsolutePath() );
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
   finally

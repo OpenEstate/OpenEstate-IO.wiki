@@ -64,7 +64,7 @@ public static void main( String[] args )
   // now we can access the XML content through ordinary Java objects
   for (Anbieter anbieter : openimmo.getAnbieter())
   {
-    LOGGER.info( "found agency '" + anbieter.getAnbieternr() + "'" );
+    System.out.println( "found agency '" + anbieter.getAnbieternr() + "'" );
 
     // process real estates of the agency
     for (Immobilie immobilie : anbieter.getImmobilie())
@@ -78,7 +78,7 @@ public static void main( String[] args )
         immobilie.getFreitexte().getObjekttitel(): "???";
 
       // print object informations to console
-      LOGGER.info( "> found object '" + objectNr + "' "
+      System.out.println( "> found object '" + objectNr + "' "
         + "with title '" + objectTitle + "'" );
     }
   }
@@ -233,6 +233,10 @@ The class `org.openestate.io.openimmo.OpenImmoTransferDocument` provides a
 XML into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.openimmo.OpenImmoTransferDocument;
+import org.openestate.io.openimmo.xml.Openimmo;
+
 protected static void write( Openimmo openimmo, File file )
 {
   try
@@ -242,8 +246,8 @@ protected static void write( Openimmo openimmo, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }
@@ -269,6 +273,11 @@ can call the `downgrade()` function on the document before calling the `toXml()`
 function:
 
 ```java
+import java.io.File;
+import org.openestate.io.openimmo.OpenImmoTransferDocument;
+import org.openestate.io.openimmo.OpenImmoVersion;
+import org.openestate.io.openimmo.xml.Openimmo;
+
 protected static void write( Openimmo openimmo, File file, OpenImmoVersion version )
 {
   try
@@ -279,8 +288,8 @@ protected static void write( Openimmo openimmo, File file, OpenImmoVersion versi
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }

@@ -51,7 +51,7 @@ public static void main( String[] args )
         obj.getUeberschrift().trim(): "???";
 
       // print object informations to console
-      LOGGER.info( "> found object '" + objectNr + "' "
+      System.out.println( "> found object '" + objectNr + "' "
         + "with title '" + objectTitle + "'" );
     }
 
@@ -69,7 +69,7 @@ public static void main( String[] args )
         obj.getUeberschrift().trim(): "???";
 
       // print object informations to console
-      LOGGER.info( "> found virtual object '" + objectNr + "' "
+      System.out.println( "> found virtual object '" + objectNr + "' "
         + "with title '" + objectTitle + "'" );
     }
   }
@@ -317,6 +317,10 @@ function, that finally writes the contents of the `ImmobilienTransferTyp` object
 as XML into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.is24_xml.Is24XmlDocument;
+import org.openestate.io.is24_xml.xml.ImmobilienTransferTyp;
+
 protected static void write( ImmobilienTransferTyp transfer, File file )
 {
   try
@@ -326,8 +330,8 @@ protected static void write( ImmobilienTransferTyp transfer, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }

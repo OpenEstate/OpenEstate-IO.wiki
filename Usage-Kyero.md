@@ -51,7 +51,7 @@ public static void main( String[] args )
     }
 
     // print object informations to console
-    LOGGER.info( "> found object '" + objectNr + "' "
+    System.out.println( "> found object '" + objectNr + "' "
       + "with title '" + objectInfo + "'" );
   }
 }
@@ -325,6 +325,10 @@ that finally writes the contents of the `Root` object as XML into a
 `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.kyero.KyeroDocument;
+import org.openestate.io.kyero.xml.Root;
+
 protected static void write( Root root, File file )
 {
   try
@@ -334,8 +338,8 @@ protected static void write( Root root, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }
@@ -360,6 +364,11 @@ call the `downgrade()` function on the document before calling the `toXml()`
 function:
 
 ```java
+import java.io.File;
+import org.openestate.io.kyero.KyeroDocument;
+import org.openestate.io.kyero.KyeroVersion;
+import org.openestate.io.kyero.xml.Root;
+
 protected static void write( Root root, File file, KyeroVersion version )
 {
   try
@@ -370,8 +379,8 @@ protected static void write( Root root, File file, KyeroVersion version )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }

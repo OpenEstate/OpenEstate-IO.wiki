@@ -44,7 +44,7 @@ public static void main( String[] args )
     if (objectTitle==null) objectTitle = "???";
 
     // print object informations to console
-    LOGGER.info( "> found object '" + objectNr + "' "
+    System.out.println( "> found object '" + objectNr + "' "
       + "with title '" + objectTitle + "'" );
   }
 }
@@ -165,6 +165,10 @@ function, that finally writes the contents of the `Trovit` object as XML into a
 `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.trovit.TrovitDocument;
+import org.openestate.io.trovit.xml.Trovit;
+
 protected static void write( Trovit trovit, File file )
 {
   try
@@ -174,8 +178,8 @@ protected static void write( Trovit trovit, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }

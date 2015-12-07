@@ -49,7 +49,7 @@ public static void main( String[] args )
       if (objectInfo==null) objectInfo = "???";
 
       // print object informations to console
-      LOGGER.info( "> found object "
+      System.out.println( "> found object "
         + "'" + objectNr + "' for rent: " + objectInfo );
     }
   }
@@ -68,7 +68,7 @@ public static void main( String[] args )
       if (objectInfo==null) objectInfo = "???";
 
       // print object informations to console
-      LOGGER.info( "> found object "
+      System.out.println( "> found object "
         + "'" + objectNr + "' for sale: " + objectInfo );
     }
   }
@@ -259,6 +259,10 @@ function, that finally writes the contents of the `Daft` object as XML into a
 `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.daft_ie.DaftIeDocument;
+import org.openestate.io.daft_ie.xml.Daft;
+
 protected static void write( Daft daft, File file )
 {
   try
@@ -268,8 +272,8 @@ protected static void write( Daft daft, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }
