@@ -234,8 +234,8 @@ protected static ResultSetType.ROW createResultSetRow( long id, Number numberOfR
 See a full example at [`FilemakerWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/FilemakerWritingExample.java).
 
 
-Writing XML in *kyero.com* format
----------------------------------
+Writing XML in *FMPXMLRESULT* format
+------------------------------------
 
 After a `org.openestate.io.filemaker.xml.FMPXMLRESULT` object was created, it
 can be converted into a `org.openestate.io.filemaker.FilemakerResultDocument`
