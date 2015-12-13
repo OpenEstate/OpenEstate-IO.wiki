@@ -50,7 +50,7 @@ public static void main( String[] args )
 }
 ```
 
-See a full example at [`TrovitReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/TrovitReadingExample.java).
+See a full example at [`TrovitReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/TrovitReadingExample.java).
 
 
 Accessing XML data in *trovit.com* format
@@ -150,7 +150,7 @@ protected static Picture createPicture()
 }
 ```
 
-See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
+See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
 
 
 Writing XML in *trovit.com* format
@@ -185,4 +185,4 @@ protected static void write( Trovit trovit, File file )
 }
 ```
 
-See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
+See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
