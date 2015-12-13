@@ -44,13 +44,13 @@ public static void main( String[] args )
     if (objectTitle==null) objectTitle = "???";
 
     // print object informations to console
-    LOGGER.info( "> found object '" + objectNr + "' "
+    System.out.println( "> found object '" + objectNr + "' "
       + "with title '" + objectTitle + "'" );
   }
 }
 ```
 
-See a full example at [`TrovitReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/TrovitReadingExample.java).
+See a full example at [`TrovitReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/TrovitReadingExample.java).
 
 
 Accessing XML data in *trovit.com* format
@@ -150,7 +150,7 @@ protected static Picture createPicture()
 }
 ```
 
-See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
+See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
 
 
 Writing XML in *trovit.com* format
@@ -165,6 +165,10 @@ function, that finally writes the contents of the `Trovit` object as XML into a
 `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.trovit.TrovitDocument;
+import org.openestate.io.trovit.xml.Trovit;
+
 protected static void write( Trovit trovit, File file )
 {
   try
@@ -174,11 +178,11 @@ protected static void write( Trovit trovit, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }
 ```
 
-See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
+See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).

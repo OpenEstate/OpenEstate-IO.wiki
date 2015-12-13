@@ -48,14 +48,14 @@ public static void main( String[] args )
       if (objectInfo==null) objectInfo = "???";
 
       // print object informations to console
-      LOGGER.info( "> found object "
+      System.out.println( "> found object "
         + "'" + objectNr + "': " + objectInfo );
     }
   }
 }
 ```
 
-See a full example at [`ImmobiliareItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItReadingExample.java).
+See a full example at [`ImmobiliareItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItReadingExample.java).
 
 
 Accessing XML data in *immobiliare.it* format
@@ -284,7 +284,7 @@ protected static VideoProject createVideo()
 }
 ```
 
-See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).
+See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).
 
 
 Writing XML in *immobiliare.it* format
@@ -299,6 +299,10 @@ The class `org.openestate.io.immobiliare_it.ImmobiliareItDocument` provides a
 into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.immobiliare_it.ImmobiliareItDocument;
+import org.openestate.io.immobiliare_it.xml.Feed;
+
 protected static void write( Feed feed, File file )
 {
   try
@@ -308,11 +312,11 @@ protected static void write( Feed feed, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }
 ```
 
-See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).
+See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).

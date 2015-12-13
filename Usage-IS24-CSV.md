@@ -44,7 +44,7 @@ public static void main( String[] args )
       if (objectTitle==null) objectTitle = "???";
 
       // print object informations to console
-      LOGGER.info( "> found object '" + objectNr + "' "
+      System.out.println( "> found object '" + objectNr + "' "
         + "with title '" + objectTitle + "'" );
     }
   }
@@ -56,7 +56,7 @@ public static void main( String[] args )
 
 ```
 
-See a full example at [`Is24CsvReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/Is24CsvReadingExample.java).
+See a full example at [`Is24CsvReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/Is24CsvReadingExample.java).
 
 
 Accessing CSV data in *IS24-CSV* format
@@ -238,7 +238,7 @@ protected static void init( Is24CsvRecord obj )
 }
 ```
 
-See a full example at [`Is24CsvWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/Is24CsvWritingExample.java).
+See a full example at [`Is24CsvWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/Is24CsvWritingExample.java).
 
 
 Writing CSV in *IS24-CSV* format
@@ -253,20 +253,26 @@ The class `org.openestate.io.is24_csv.Is24CsvPrinter` provides a static
 `java.io.Writer`.
 
 ```java
+import java.io.File;
+import java.util.List;
+import org.apache.commons.io.IOUtils;
+import org.openestate.io.is24_csv.Is24CsvPrinter;
+import org.openestate.io.is24_csv.Is24CsvRecord;
+
 protected static void write( List<Is24CsvRecord> records, File file )
 {
-  LOGGER.info( "writing document" );
+  System.out.println( "writing document" );
   Is24CsvPrinter printer = null;
   try
   {
     printer = Is24CsvPrinter.create( file );
     printer.printRecords( records );
-    LOGGER.info( "> written to: " + file.getAbsolutePath() );
+    System.out.println( "> written to: " + file.getAbsolutePath() );
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
   finally
@@ -276,4 +282,4 @@ protected static void write( List<Is24CsvRecord> records, File file )
 }
 ```
 
-See a full example at [`Is24CsvWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/Is24CsvWritingExample.java).
+See a full example at [`Is24CsvWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/Is24CsvWritingExample.java).

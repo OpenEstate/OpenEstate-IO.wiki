@@ -49,7 +49,7 @@ public static void main( String[] args )
       if (objectInfo==null) objectInfo = "???";
 
       // print object informations to console
-      LOGGER.info( "> found object "
+      System.out.println( "> found object "
         + "'" + objectNr + "' for rent: " + objectInfo );
     }
   }
@@ -68,14 +68,14 @@ public static void main( String[] args )
       if (objectInfo==null) objectInfo = "???";
 
       // print object informations to console
-      LOGGER.info( "> found object "
+      System.out.println( "> found object "
         + "'" + objectNr + "' for sale: " + objectInfo );
     }
   }
 }
 ```
 
-See a full example at [`DaftIeReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/DaftIeReadingExample.java).
+See a full example at [`DaftIeReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/DaftIeReadingExample.java).
 
 
 Accessing XML data in *daft.ie* format
@@ -244,7 +244,7 @@ protected static OverseasSaleAdType createAdForSale()
 }
 ```
 
-See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
+See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
 
 
 Writing XML in *daft.ie* format
@@ -259,6 +259,10 @@ function, that finally writes the contents of the `Daft` object as XML into a
 `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.daft_ie.DaftIeDocument;
+import org.openestate.io.daft_ie.xml.Daft;
+
 protected static void write( Daft daft, File file )
 {
   try
@@ -268,11 +272,11 @@ protected static void write( Daft daft, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }
 ```
 
-See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
+See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).

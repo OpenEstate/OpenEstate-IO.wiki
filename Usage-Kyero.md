@@ -51,13 +51,13 @@ public static void main( String[] args )
     }
 
     // print object informations to console
-    LOGGER.info( "> found object '" + objectNr + "' "
+    System.out.println( "> found object '" + objectNr + "' "
       + "with title '" + objectInfo + "'" );
   }
 }
 ```
 
-See a full example at [`KyeroReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/KyeroReadingExample.java).
+See a full example at [`KyeroReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/KyeroReadingExample.java).
 
 
 Accessing XML data in *kyero.com* format
@@ -310,7 +310,7 @@ protected static Image createPropertyImage( String id, int pos )
 }
 ```
 
-See a full example at [`KyeroWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/KyeroWritingExample.java).
+See a full example at [`KyeroWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/KyeroWritingExample.java).
 
 
 Writing XML in *kyero.com* format
@@ -325,6 +325,10 @@ that finally writes the contents of the `Root` object as XML into a
 `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.kyero.KyeroDocument;
+import org.openestate.io.kyero.xml.Root;
+
 protected static void write( Root root, File file )
 {
   try
@@ -334,14 +338,14 @@ protected static void write( Root root, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }
 ```
 
-See a full example at [`KyeroWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/KyeroWritingExample.java).
+See a full example at [`KyeroWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/KyeroWritingExample.java).
 
 
 Migrating between different *kyero.com* versions
@@ -360,6 +364,11 @@ call the `downgrade()` function on the document before calling the `toXml()`
 function:
 
 ```java
+import java.io.File;
+import org.openestate.io.kyero.KyeroDocument;
+import org.openestate.io.kyero.KyeroVersion;
+import org.openestate.io.kyero.xml.Root;
+
 protected static void write( Root root, File file, KyeroVersion version )
 {
   try
@@ -370,8 +379,8 @@ protected static void write( Root root, File file, KyeroVersion version )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }

@@ -47,14 +47,14 @@ public static void main( String[] args )
       if (objectInfo==null) objectInfo = "???";
 
       // print object informations to console
-      LOGGER.info( "> found object '" + objectNr + "' "
+      System.out.println( "> found object '" + objectNr + "' "
         + "with title '" + objectInfo + "'" );
     }
   }
 }
 ```
 
-See a full example at [`WisItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/WisItReadingExample.java).
+See a full example at [`WisItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/WisItReadingExample.java).
 
 
 Accessing XML data in *wohnen-in-suedtirol.it* format
@@ -153,7 +153,7 @@ protected static ObjectType createOBJEKT()
 }
 ```
 
-See a full example at [`WisItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/WisItWritingExample.java).
+See a full example at [`WisItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/WisItWritingExample.java).
 
 
 Writing XML in *wohnen-in-suedtirol.it* format
@@ -168,6 +168,10 @@ function, that finally writes the contents of the `WIS` object as XML into a
 `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.wis_it.WisItDocument;
+import org.openestate.io.wis_it.xml.WIS;
+
 protected static void write( WIS wis, File file )
 {
   try
@@ -177,11 +181,11 @@ protected static void write( WIS wis, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }
 ```
 
-See a full example at [`WisItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/WisItWritingExample.java).
+See a full example at [`WisItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/WisItWritingExample.java).

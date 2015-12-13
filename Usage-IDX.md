@@ -54,7 +54,7 @@ public static void main( String[] args )
 
 ```
 
-See a full example at [`IdxReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/IdxReadingExample.java).
+See a full example at [`IdxReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/IdxReadingExample.java).
 
 
 Accessing CSV data in *IDX* format
@@ -246,7 +246,7 @@ protected static IdxRecord createRecord()
 }
 ```
 
-See a full example at [`IdxWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/IdxWritingExample.java).
+See a full example at [`IdxWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/IdxWritingExample.java).
 
 
 Writing CSV in *IDX* format
@@ -261,20 +261,26 @@ The class `org.openestate.io.idx.IdxPrinter` provides a static
 `java.io.Writer`.
 
 ```java
+import java.io.File;
+import java.util.List;
+import org.apache.commons.io.IOUtils;
+import org.openestate.io.idx.IdxPrinter;
+import org.openestate.io.idx.IdxRecord;
+
 protected static void write( List<IdxRecord> records, File file )
 {
-  LOGGER.info( "writing document" );
+  System.out.println( "writing document" );
   IdxPrinter printer = null;
   try
   {
     printer = IdxPrinter.create( file );
     printer.printRecords( records );
-    LOGGER.info( "> written to: " + file.getAbsolutePath() );
+    System.out.println( "> written to: " + file.getAbsolutePath() );
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
   finally
@@ -284,4 +290,4 @@ protected static void write( List<IdxRecord> records, File file )
 }
 ```
 
-See a full example at [`IdxWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/IdxWritingExample.java).
+See a full example at [`IdxWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/IdxWritingExample.java).

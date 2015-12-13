@@ -34,7 +34,7 @@ public static void main( String[] args )
   // now we can access the XML content through ordinary Java objects
   for (Anbieter anbieter : immoxml.getAnbieter())
   {
-    LOGGER.info( "found agency '" + anbieter.getAnbieternr() + "'" );
+    System.out.println( "found agency '" + anbieter.getAnbieternr() + "'" );
 
     // process real estates of the agency
     for (Immobilie immobilie : anbieter.getImmobilie())
@@ -48,14 +48,14 @@ public static void main( String[] args )
         immobilie.getFreitexte().getObjekttitel(): "???";
 
       // print object informations to console
-      LOGGER.info( "> found object '" + objectNr + "' "
+      System.out.println( "> found object '" + objectNr + "' "
         + "with title '" + objectTitle + "'" );
     }
   }
 }
 ```
 
-See a full example at [`ImmoXmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/ImmoXmlReadingExample.java).
+See a full example at [`ImmoXmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/ImmoXmlReadingExample.java).
 
 
 Accessing XML data in *ImmoXML* format
@@ -181,7 +181,7 @@ protected static Immobilie createImmobilie()
 }
 ```
 
-See a full example at [`ImmoXmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/ImmoXmlWritingExample.java).
+See a full example at [`ImmoXmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/ImmoXmlWritingExample.java).
 
 
 Writing XML in *ImmoXML* format
@@ -196,6 +196,10 @@ function, that finally writes the contents of the `Immoxml` object as XML into a
 `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
+import java.io.File;
+import org.openestate.io.immoxml.ImmoXmlDocument;
+import org.openestate.io.immoxml.xml.Immoxml;
+
 protected static void write( Immoxml immoxml, File file )
 {
   try
@@ -205,11 +209,11 @@ protected static void write( Immoxml immoxml, File file )
   }
   catch (Exception ex)
   {
-    LOGGER.error( "Can't write document into a file!" );
-    LOGGER.error( "> " + ex.getLocalizedMessage(), ex );
+    System.err.println( "Can't write document into a file!" );
+    System.err.println( "> " + ex.getLocalizedMessage(), ex );
     System.exit( 1 );
   }
 }
 ```
 
-See a full example at [`ImmoXmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0-RC2/Examples/src/main/java/org/openestate/io/examples/ImmoXmlWritingExample.java).
+See a full example at [`ImmoXmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.0/Examples/src/main/java/org/openestate/io/examples/ImmoXmlWritingExample.java).
