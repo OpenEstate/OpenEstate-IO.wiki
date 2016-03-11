@@ -55,7 +55,7 @@ public static void main( String[] args )
 }
 ```
 
-See a full example at [`ImmoXmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/ImmoXmlReadingExample.java).
+See a full example at [`ImmoXmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.1/Examples/src/main/java/org/openestate/io/examples/ImmoXmlReadingExample.java).
 
 
 Accessing XML data in *ImmoXML* format
@@ -96,8 +96,8 @@ protected static Uebertragung createUebertragung()
   // create an example transfer
   Uebertragung uebertragung = ImmoXmlUtils.getFactory().createUebertragung();
   uebertragung.setArt( Uebertragung.Art.OFFLINE );
-  uebertragung.setSendersoftware( "OpenEstate.org" );
-  uebertragung.setTechnEmail( "info@openestate.org" );
+  uebertragung.setSendersoftware( "OpenEstate-IO" );
+  uebertragung.setTechnEmail( "test@test.org" );
   uebertragung.setUmfang( Uebertragung.Umfang.VOLL );
   return uebertragung;
 }
@@ -181,7 +181,7 @@ protected static Immobilie createImmobilie()
 }
 ```
 
-See a full example at [`ImmoXmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/ImmoXmlWritingExample.java).
+See a full example at [`ImmoXmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.1/Examples/src/main/java/org/openestate/io/examples/ImmoXmlWritingExample.java).
 
 
 Writing XML in *ImmoXML* format
@@ -216,4 +216,4 @@ protected static void write( Immoxml immoxml, File file )
 }
 ```
 
-See a full example at [`ImmoXmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/ImmoXmlWritingExample.java).
+See a full example at [`ImmoXmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.1/Examples/src/main/java/org/openestate/io/examples/ImmoXmlWritingExample.java).
