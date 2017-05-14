@@ -76,7 +76,7 @@ public static void main( String[] args )
 }
 ```
 
-See a full example at [`Is24XmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/Is24XmlReadingExample.java).
+See a full example at [`Is24XmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.2/Examples/src/main/java/org/openestate/io/examples/Is24XmlReadingExample.java).
 
 
 Accessing XML data in *IS24-XML* format
@@ -119,7 +119,7 @@ public static void main( String[] args )
   ImmobilienTransferTyp transfer = Is24XmlUtils.getFactory().createImmobilienTransferTyp();
   transfer.setEmailBeiFehler( "test@test.org" );
   transfer.setErstellerSoftware( "OpenEstate-IO" );
-  transfer.setErstellerSoftwareVersion( "1.2-SNAPSHOT" );
+  transfer.setErstellerSoftwareVersion( "1.2" );
   transfer.setAnbieter( createAnbieter() );
 
   // now make something useful with the object
@@ -302,7 +302,7 @@ protected static void initImmobilie( ImmobilieBaseTyp immobilie )
 }
 ```
 
-See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
+See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.2/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
 
 
 Writing XML in *IS24-XML* format
@@ -337,4 +337,4 @@ protected static void write( ImmobilienTransferTyp transfer, File file )
 }
 ```
 
-See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
+See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.2/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
