@@ -56,7 +56,7 @@ public static void main( String[] args )
 
 ```
 
-See a full example at [`Is24CsvReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/Is24CsvReadingExample.java).
+See a full example at [`Is24CsvReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.3/Examples/src/main/java/org/openestate/io/examples/Is24CsvReadingExample.java).
 
 
 Accessing CSV data in *IS24-CSV* format
@@ -238,7 +238,7 @@ protected static void init( Is24CsvRecord obj )
 }
 ```
 
-See a full example at [`Is24CsvWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/Is24CsvWritingExample.java).
+See a full example at [`Is24CsvWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.3/Examples/src/main/java/org/openestate/io/examples/Is24CsvWritingExample.java).
 
 
 Writing CSV in *IS24-CSV* format
@@ -282,4 +282,4 @@ protected static void write( List<Is24CsvRecord> records, File file )
 }
 ```
 
-See a full example at [`Is24CsvWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/Is24CsvWritingExample.java).
+See a full example at [`Is24CsvWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.3/Examples/src/main/java/org/openestate/io/examples/Is24CsvWritingExample.java).
