@@ -105,7 +105,7 @@ public static void main( String[] args )
 }
 ```
 
-See a full example at [`FilemakerReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.3/Examples/src/main/java/org/openestate/io/examples/FilemakerReadingExample.java).
+See a full example at [`FilemakerReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.4/Examples/src/main/java/org/openestate/io/examples/FilemakerReadingExample.java).
 
 
 Accessing XML data in *FMPXMLRESULT* format
@@ -186,7 +186,7 @@ protected static ProductType createProduct()
 {
   ProductType product = FilemakerUtils.getFactoryForResult().createProductType();
   product.setNAME( "OpenEstate-IO" );
-  product.setVERSION( "1.3" );
+  product.setVERSION( "1.4" );
   product.setBUILD( "123" );
   return product;
 }
@@ -231,7 +231,7 @@ protected static ResultSetType.ROW createResultSetRow( long id, Number numberOfR
 }
 ```
 
-See a full example at [`FilemakerWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.3/Examples/src/main/java/org/openestate/io/examples/FilemakerWritingExample.java).
+See a full example at [`FilemakerWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.4/Examples/src/main/java/org/openestate/io/examples/FilemakerWritingExample.java).
 
 
 Writing XML in *FMPXMLRESULT* format
@@ -266,4 +266,4 @@ protected static void write( FMPXMLRESULT result, File file )
 }
 ```
 
-See a full example at [`FilemakerWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.3/Examples/src/main/java/org/openestate/io/examples/FilemakerWritingExample.java).
+See a full example at [`FilemakerWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.4/Examples/src/main/java/org/openestate/io/examples/FilemakerWritingExample.java).
