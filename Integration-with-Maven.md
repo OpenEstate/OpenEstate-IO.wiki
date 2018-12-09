@@ -2,14 +2,14 @@ Integration with Maven
 ======================
 
 The following page describes how to integrate *OpenEstate-IO* into your
-[Maven](http://maven.apache.org/) project.
+[Maven](https://maven.apache.org/) project.
 
 
 Register the repository
 -----------------------
 
 Every **stable release** of *OpenEstate-IO* is published at the
-[Maven Central Repository](http://search.maven.org/#search|ga|1|org.openestate.io).
+[Maven Central Repository](https://search.maven.org/#search|ga|1|org.openestate.io).
 Therefore you don't need to configure any repositories in your Maven settings.
 
 In order to get latest **development snapshots** of *OpenEstate-IO*, you need to

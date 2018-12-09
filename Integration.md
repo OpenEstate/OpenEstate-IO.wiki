@@ -2,7 +2,7 @@ Integration
 ===========
 
 The following page describes how to integrate *OpenEstate-IO* into your Java
-application. If you're using [Maven](http://maven.apache.org/), please follow
+application. If you're using [Maven](https://maven.apache.org/), please follow
 the advices for [[Integration with Maven]].
 
 
@@ -16,29 +16,32 @@ we're providing a package, that contains all necessary files to work with
 After you've extracted the release package, you can find the following files and
 folders:
 
--   `docs` folder contains documentations from the
-    [project wiki](https://github.com/OpenEstate/OpenEstate-IO/wiki)
+-   The `docs` folder contains documentations from the
+    [project wiki](https://github.com/OpenEstate/OpenEstate-IO/wiki).
 
--   `javadoc` folder contains the complete API documentation of *OpenEstate-IO*
+-   The `docs/javadoc` subfolder contains the complete API documentation of
+    *OpenEstate-IO*.
 
--   `lib` folder contains compiled code, sources and javadocs of the
-    *OpenEstate-IO* libraries
+-   The `docs/specs` subfolder contains specifications of the implemented
+    formats.
 
--   `lib/3rdparty` folder contains compiled code, sources and javadocs of the
-    dependencies
+-   The `lib` folder contains compiled code, sources and javadocs of the
+    *OpenEstate-IO* libraries.
 
--   `specs` folder contains specifications of the implemented formats
+-   The `lib/3rdparty` subfolder contains compiled code, sources and javadocs of
+    the dependencies.
 
--   `CONTRIBUTING.md` contains notes about how to contribute to this project
+-   The `CONTRIBUTING.md` file contains notes about how to contribute to this
+    project.
 
--   `LICENSE.txt` contains the license text
+-   The `LICENSE.txt` file contains the license text.
 
--   `README.md` contains the project readme
+-   The `README.md` file contains the project description.
 
--   `README-*.md` contains the readme of specific sub projects
+-   The `README-*.md` files contain the descriptions for supported formats.
 
--   `TERMS-OpenImmo.md` contains a copy of the
-    [terms of use by OpenImmo e.V.](http://openimmo.de/go.php/p/24/download.htm)
+-   The `TERMS-OpenImmo.md` file contains a copy of the
+    [terms of use by OpenImmo e.V.](http://openimmo.de/go.php/p/24/download.htm).
 
 
 Add dependencies to your application
