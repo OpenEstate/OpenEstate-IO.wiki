@@ -5,52 +5,46 @@ How to use *wohnen-in-suedtirol.it* format
 Reading XML in *wohnen-in-suedtirol.it* format
 ----------------------------------------------
 
-The class `org.openestate.io.wis_it.WisItUtils` provides a static
-`createDocument()` function to read XML data in *wohnen-in-suedtirol.it* format from a
-`java.io.File`, `java.io.InputStream`, `java.lang.String` or
-`org.w3c.dom.Document` into a `org.openestate.io.wis_it.WisItDocument`.
+The class `org.openestate.io.wis_it.WisItUtils` provides a static `createDocument()` function to read XML data in *wohnen-in-suedtirol.it* format from a `java.io.File`, `java.io.InputStream`, `java.lang.String` or `org.w3c.dom.Document` into a `org.openestate.io.wis_it.WisItDocument`.
 
 ```java
 import java.io.File;
-import org.apache.commons.lang3.StringUtils;
 import org.openestate.io.wis_it.WisItDocument;
 import org.openestate.io.wis_it.WisItUtils;
 import org.openestate.io.wis_it.xml.ObjectType;
 import org.openestate.io.wis_it.xml.WIS;
 
-public static void main( String[] args )
-{
-  if (args.length<1)
-  {
-    System.err.println( "No file was specified!" );
-    System.exit( 1 );
-  }
+public class WisItReadingExample {
+    public static void main(String[] args) throws Exception {
+        if (args.length < 1) {
+            System.err.println("No file was specified!");
+            System.exit(1);
+        }
 
-  // read file into a WisItDocument
-  WisItDocument doc = WisItUtils.createDocument( new File( args[0] ) );
+        // read file into a WisItDocument
+        WisItDocument doc = WisItUtils.createDocument(new File(args[0]));
 
-  // convert WisItDocument into a Java object
-  WIS wis = doc.toObject();
+        // convert WisItDocument into a Java object
+        WIS wis = doc.toObject();
 
-  // now we can access the XML content through ordinary Java objects
-  if (wis.getOBJEKTE()!=null)
-  {
-    for (ObjectType obj : wis.getOBJEKTE().getOBJEKT())
-    {
-      // get object nr
-      String objectNr = StringUtils.trimToNull( obj.getID() );
-      if (objectNr==null) objectNr = "???";
+        // now we can access the XML content through ordinary Java objects
+        if (wis.getOBJEKTE() != null) {
+            for (ObjectType obj : wis.getOBJEKTE().getOBJEKT()) {
+                // get object nr
+                String objectNr = obj.getID();
 
-      // get object description
-      String objectInfo = StringUtils.trimToNull( obj.getINFODE() );
-      if (objectInfo==null) objectInfo = obj.getINFOIT();
-      if (objectInfo==null) objectInfo = "???";
+                // get german object description
+                String objectInfoDe = obj.getINFODE();
 
-      // print object informations to console
-      System.out.println( "> found object '" + objectNr + "' "
-        + "with title '" + objectInfo + "'" );
+                // get italian object description
+                String objectInfoIt = obj.getINFOIT();
+
+                // print object information to console
+                System.out.println("found object " +
+                        "'" + objectNr + "': " + objectInfoDe + " / " + objectInfoIt);
+            }
+        }
     }
-  }
 }
 ```
 
@@ -60,96 +54,120 @@ See a full example at [`WisItReadingExample.java`](https://github.com/OpenEstate
 Accessing XML data in *wohnen-in-suedtirol.it* format
 -----------------------------------------------------
 
-The class `org.openestate.io.wis_it.xml.WIS` is equivalent to a `<WIS>` root
-element in a *wohnen-in-suedtirol.it* document. For example the following code
-creates a *wohnen-in-suedtirol.it* document programmatically:
+The class `org.openestate.io.wis_it.xml.WIS` is equivalent to a `<WIS>` root element in a *wohnen-in-suedtirol.it* document. For example the following code creates a *wohnen-in-suedtirol.it* document programmatically:
 
 ```java
+import com.thedeanda.lorem.Lorem;
+import com.thedeanda.lorem.LoremIpsum;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.Calendar;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.RandomUtils;
-import org.apache.commons.lang3.StringUtils;
-import org.openestate.io.wis_it.WisItDocument;
 import org.openestate.io.wis_it.WisItUtils;
 import org.openestate.io.wis_it.xml.AreaType;
 import org.openestate.io.wis_it.xml.ConditionType;
 import org.openestate.io.wis_it.xml.EnergyStandard;
 import org.openestate.io.wis_it.xml.HeatingType;
 import org.openestate.io.wis_it.xml.MarketingType;
+import org.openestate.io.wis_it.xml.ObjectFactory;
 import org.openestate.io.wis_it.xml.ObjectType;
 import org.openestate.io.wis_it.xml.PropertyType;
 import org.openestate.io.wis_it.xml.WIS;
 
-public static void main( String[] args )
-{
-  // create a WIS object with some example data
-  // this object corresponds to the <WIS> element in XML
-  WIS wis = WisItUtils.getFactory().createWIS();
-  wis.setBENUTZER( WisItUtils.getFactory().createWISBENUTZER() );
-  wis.setOBJEKTE( WisItUtils.getFactory().createWISOBJEKTE() );
+public class WisItWritingExample {
+    private final static ObjectFactory FACTORY = WisItUtils.getFactory();
+    private final static Lorem RANDOMIZER = new LoremIpsum();
 
-  // append some example ads to the transfer
-  wis.getOBJEKTE().getOBJEKT().add( createOBJEKT() );
-  wis.getOBJEKTE().getOBJEKT().add( createOBJEKT() );
-  wis.getOBJEKTE().getOBJEKT().add( createOBJEKT() );
+    public static void main(String[] args) {
+        // create a WIS object with some example data
+        // this object corresponds to the <WIS> element in XML
+        WIS wis = FACTORY.createWIS();
+        wis.setBENUTZER(FACTORY.createWISBENUTZER());
+        wis.setOBJEKTE(FACTORY.createWISOBJEKTE());
 
-  // now make something useful with the object
-}
+        // append some example ads to the transfer
+        int objectCount = RandomUtils.nextInt(3, 10);
+        for (int i = 0; i < objectCount; i++) {
+            wis.getOBJEKTE().getOBJEKT().add(createOBJEKT());
+        }
+        wis.getOBJEKTE().setANZAHL(BigInteger.valueOf(objectCount));
 
-protected static ObjectType createOBJEKT()
-{
-  // create an example real estate
-  ObjectType obj = WisItUtils.getFactory().createObjectType();
-  obj.setABSTELLPLATZ( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setAUFANFRAGE( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setAUFZUG( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setBALKON( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setBAUJAHR( String.valueOf( RandomUtils.nextInt( 1900, 2015 ) ) );
-  obj.setDACHBODEN( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setFLAECHEART( AreaType.NETTO );
-  obj.setFOERDERBAR( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setFRAKTION( "some notes about the fraction" );
-  obj.setGARAGE( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setGRUENFLAECHE( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setGUELTIGBIS( Calendar.getInstance() );
-  obj.setHEIZUNG( HeatingType.ZENTRAL );
-  obj.setID( RandomStringUtils.randomAlphanumeric( 5 ) );
-  obj.setIMMOBILIENART( PropertyType.EINFAMILIENHAUS );
-  obj.setINFODE( "some description in german language" );
-  obj.setINFOIT( "some description in italian language" );
-  obj.setKELLER( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setKLIMAHAUS( EnergyStandard.A );
-  obj.setKONVENTIONIERT( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setKUBATUR( RandomUtils.nextDouble( 100, 1000 ) );
-  obj.setLOESCHEN( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setLOGGIA( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setMIETEKAUF( MarketingType.MIETE );
-  obj.setNUTZFLAECHE( RandomUtils.nextDouble( 100, 1000 ) );
-  obj.setORT( "Bozen" );
-  obj.setPREIS( RandomUtils.nextDouble( 300, 3000 ) );
-  obj.setSTOCKWERK( RandomUtils.nextInt( 0, 5 ) );
-  obj.setSTOCKWERKE( RandomUtils.nextInt( 0, 10 ) );
-  obj.setTERRASSE( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setUEBERGABEZEITPUNKT( "some notes about the time of handover" );
-  obj.setZIMMER( RandomUtils.nextInt( 1, 5 ) );
-  obj.setZUSTAND( ConditionType.GEBRAUCHT );
+        // now make something useful with the object
+    }
 
-  obj.setBILD1( obj.getID() + "_1.jpg" );
-  obj.setBILD2( obj.getID() + "_2.jpg" );
-  obj.setBILD3( obj.getID() + "_3.jpg" );
-  obj.setBILD4( obj.getID() + "_4.jpg" );
-  obj.setBILD5( obj.getID() + "_5.jpg" );
-  obj.setBILD6( obj.getID() + "_6.jpg" );
-  obj.setBILD7( obj.getID() + "_7.jpg" );
-  obj.setBILD8( obj.getID() + "_8.jpg" );
-  obj.setBILD9( obj.getID() + "_9.jpg" );
-  obj.setBILD10( obj.getID() + "_10.jpg" );
+    /**
+     * Create an {@link ObjectType} with some example data.
+     *
+     * @return created example object
+     */
+    private static ObjectType createOBJEKT() {
+        // create an example real estate
+        ObjectType obj = FACTORY.createObjectType();
+        obj.setABSTELLPLATZ(RandomUtils.nextBoolean());
+        obj.setAUFANFRAGE(RandomUtils.nextBoolean());
+        obj.setAUFZUG(RandomUtils.nextBoolean());
+        obj.setBALKON(RandomUtils.nextBoolean());
+        obj.setBAUJAHR(String.valueOf(RandomUtils.nextInt(1900, 2015)));
+        obj.setDACHBODEN(RandomUtils.nextBoolean());
+        obj.setFLAECHEART(randomValue(AreaType.values()));
+        obj.setFOERDERBAR(RandomUtils.nextBoolean());
+        obj.setFRAKTION(RANDOMIZER.getWords(1, 5));
+        obj.setGARAGE(RandomUtils.nextBoolean());
+        obj.setGRUENFLAECHE(RandomUtils.nextBoolean());
+        obj.setGUELTIGBIS(Calendar.getInstance());
+        obj.setHEIZUNG(randomValue(HeatingType.values()));
+        obj.setID(RandomStringUtils.randomAlphanumeric(5));
+        obj.setIMMOBILIENART(randomValue(PropertyType.values()));
+        obj.setINFODE(RANDOMIZER.getWords(10, 50));
+        obj.setINFOIT(RANDOMIZER.getWords(10, 50));
+        obj.setKELLER(RandomUtils.nextBoolean());
+        obj.setKLIMAHAUS(randomValue(EnergyStandard.values()));
+        obj.setKONVENTIONIERT(RandomUtils.nextBoolean());
+        obj.setKUBATUR(BigDecimal.valueOf(RandomUtils.nextDouble(100, 1000)));
+        obj.setLOESCHEN(RandomUtils.nextBoolean());
+        obj.setLOGGIA(RandomUtils.nextBoolean());
+        obj.setMIETEKAUF(randomValue(MarketingType.values()));
+        obj.setNUTZFLAECHE(BigDecimal.valueOf(RandomUtils.nextDouble(100, 1000)));
+        obj.setORT(RANDOMIZER.getCity());
+        obj.setPREIS(BigDecimal.valueOf(RandomUtils.nextDouble(300, 3000)));
+        obj.setSTOCKWERK(BigInteger.valueOf(RandomUtils.nextInt(1, 5)));
+        obj.setSTOCKWERKE(BigInteger.valueOf(RandomUtils.nextInt(1, 10)));
+        obj.setTERRASSE(RandomUtils.nextBoolean());
+        obj.setUEBERGABEZEITPUNKT(RANDOMIZER.getWords(1, 10));
+        obj.setZIMMER(BigInteger.valueOf(RandomUtils.nextInt(1, 5)));
+        obj.setZUSTAND(randomValue(ConditionType.values()));
 
-  obj.setDOWNLOAD1( obj.getID() + "_1.pdf" );
-  obj.setDOWNLOAD2( obj.getID() + "_2.pdf" );
-  obj.setDOWNLOAD3( obj.getID() + "_3.pdf" );
+        obj.setBILD1(obj.getID() + "-01.jpg");
+        obj.setBILD2(obj.getID() + "-02.jpg");
+        obj.setBILD3(obj.getID() + "-03.jpg");
+        obj.setBILD4(obj.getID() + "-04.jpg");
+        obj.setBILD5(obj.getID() + "-05.jpg");
+        obj.setBILD6(obj.getID() + "-06.jpg");
+        obj.setBILD7(obj.getID() + "-07.jpg");
+        obj.setBILD8(obj.getID() + "-08.jpg");
+        obj.setBILD9(obj.getID() + "-09.jpg");
+        obj.setBILD10(obj.getID() + "-10.jpg");
 
-  return obj;
+        obj.setDOWNLOAD1(obj.getID() + "-01.pdf");
+        obj.setDOWNLOAD2(obj.getID() + "-02.pdf");
+        obj.setDOWNLOAD3(obj.getID() + "-03.pdf");
+
+        return obj;
+    }
+
+    /**
+     * Get a random value from an array.
+     *
+     * @param values array containing values to select from
+     * @param <T>    type of contained values
+     * @return randomly selected value
+     */
+    private static <T> T randomValue(T[] values) {
+        return (values != null && values.length > 0) ?
+                values[RandomUtils.nextInt(0, values.length)] :
+                null;
+    }
 }
 ```
 
@@ -159,32 +177,70 @@ See a full example at [`WisItWritingExample.java`](https://github.com/OpenEstate
 Writing XML in *wohnen-in-suedtirol.it* format
 ----------------------------------------------
 
-After a `org.openestate.io.wis_it.xml.WIS` object was created, it can be
-converted into a `org.openestate.io.wis_it.WisItDocument` with the static
-`newDocument()` function.
+After a `org.openestate.io.wis_it.xml.WIS` object was created, it can be converted into a `org.openestate.io.wis_it.WisItDocument` with the static `newDocument()` function.
 
-The class `org.openestate.io.wis_it.WisItDocument` provides a `toXml()`
-function, that finally writes the contents of the `WIS` object as XML into a
-`java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
+The class `org.openestate.io.wis_it.WisItDocument` provides a `toXml()` function, that finally writes the contents of the `WIS` object as XML into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
 import java.io.File;
+import java.io.OutputStream;
+import java.io.Writer;
 import org.openestate.io.wis_it.WisItDocument;
 import org.openestate.io.wis_it.xml.WIS;
 
-protected static void write( WIS wis, File file )
-{
-  try
-  {
-    WisItDocument doc = WisItDocument.newDocument( wis );
-    doc.toXml( file );
-  }
-  catch (Exception ex)
-  {
-    System.err.println( "Can't write document into a file!" );
-    System.err.println( "> " + ex.getLocalizedMessage(), ex );
-    System.exit( 1 );
-  }
+public class WisItWritingExample {
+    private final static boolean PRETTY_PRINT = true;
+
+    /**
+     * Convert a {@link WIS} to XML and write it into a {@link File}.
+     *
+     * @param wis  Java object representing the XML root element
+     * @param file the file, where the document is written to
+     * @throws Exception if the document can't be written
+     */
+    private static void write(WIS wis, File file) throws Exception {
+        WisItDocument
+                .newDocument(wis)
+                .toXml(file, PRETTY_PRINT);
+    }
+
+    /**
+     * Convert a {@link WIS} to XML and write it into an {@link OutputStream}.
+     *
+     * @param wis    Java object representing the XML root element
+     * @param output the stream, where the document is written to
+     * @throws Exception if the document can't be written
+     */
+    private static void write(WIS wis, OutputStream output) throws Exception {
+        WisItDocument
+                .newDocument(wis)
+                .toXml(output, PRETTY_PRINT);
+    }
+
+    /**
+     * Convert a {@link WIS} to XML and write it into a {@link Writer}.
+     *
+     * @param wis    Java object representing the XML root element
+     * @param output the writer, where the document is written to
+     * @throws Exception if the document can't be written
+     */
+    private static void write(WIS wis, Writer output) throws Exception {
+        WisItDocument
+                .newDocument(wis)
+                .toXml(output, PRETTY_PRINT);
+    }
+
+    /**
+     * Convert a {@link WIS} to XML and print the results to the console.
+     *
+     * @param wis Java object representing the XML root element
+     * @throws Exception if the document can't be written
+     */
+    private static void writeToConsole(WIS wis) throws Exception {
+        System.out.println(WisItDocument
+                .newDocument(wis)
+                .toXmlString(PRETTY_PRINT));
+    }
 }
 ```
 
