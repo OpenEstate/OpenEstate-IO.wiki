@@ -1,19 +1,15 @@
 Integration with Maven
 ======================
 
-The following page describes how to integrate *OpenEstate-IO* into your
-[Maven](https://maven.apache.org/) project.
+The following page describes how to integrate *OpenEstate-IO* into your [Maven](https://maven.apache.org/) project.
 
 
 Register the repository
 -----------------------
 
-Every **stable release** of *OpenEstate-IO* is published at the
-[Maven Central Repository](https://search.maven.org/#search|ga|1|org.openestate.io).
-Therefore you don't need to configure any repositories in your Maven settings.
+Every **stable release** of *OpenEstate-IO* is published at the [Maven Central Repository](https://search.maven.org/#search|ga|1|org.openestate.io). Therefore you don't need to configure any repositories in your Maven settings.
 
-In order to get latest **development snapshots** of *OpenEstate-IO*, you need to
-register the following repository in your `settings.xml` / `pom.xml`:
+In order to get latest **development snapshots** of *OpenEstate-IO*, you need to register the following repository in your `settings.xml` / `pom.xml`:
 
 ```xml
 <repositories>
@@ -33,8 +29,7 @@ register the following repository in your `settings.xml` / `pom.xml`:
 Add dependencies
 ----------------
 
-Add one of the following dependencies to your project's `pom.xml` according to
-the format, that you want to implement:
+Add one of the following dependencies to your project's `pom.xml` according to the format, that you want to implement:
 
 ```xml
 <dependency>
