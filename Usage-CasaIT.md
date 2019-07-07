@@ -5,7 +5,7 @@ How to use *casa.it* format
 Reading XML in *casa.it* format
 -------------------------------
 
-The class `org.openestate.io.casa_it.CasaItUtils` provides a static `createDocument()` function to read XML data in *casa.it* format from a `java.io.File`, `java.io.InputStream`, `java.lang.String` or `org.w3c.dom.Document` into a `org.openestate.io.daft_ie.CasaItDocument`.
+The class `org.openestate.io.casa_it.CasaItUtils` provides a static `createDocument()` function to read XML data in *casa.it* format from a `java.io.File`, `java.io.InputStream`, `java.lang.String` or `org.w3c.dom.Document` into a `org.openestate.io.casa_it.CasaItDocument`.
 
 ```java
 import java.io.File;
