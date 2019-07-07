@@ -5,14 +5,14 @@ How to use *Idealista* format
 Reading JSON in *Idealista* format
 ----------------------------------
 
-The class `org.openestate.io.idealista.IdealistaUtils` provides a static `read()` function to read JSON data in *Idealista* format from a `java.io.File`, `java.io.InputStream`, `java.io.Reader`, or `java.lang.String` into a `org.openestate.io.idealista.IdealistaCustomer`.
+The class `org.openestate.io.idealista.IdealistaUtils` provides a static `read()` function to read JSON data in *Idealista* format from a `java.io.File`, `java.io.InputStream`, `java.io.Reader`, or `java.lang.String` into a `org.openestate.io.idealista.IdealistaDocument`.
 
 ```java
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.lang3.StringUtils;
-import org.openestate.io.idealista.IdealistaCustomer;
+import org.openestate.io.idealista.IdealistaDocument;
 import org.openestate.io.idealista.IdealistaUtils;
 import org.openestate.io.idealista.json.AbstractFeatures;
 import org.openestate.io.idealista.json.BuildingFeatures;
@@ -35,10 +35,10 @@ public class IdealistaReadingExample {
             System.exit(1);
         }
 
-        // read file into a IdealistaCustomer
-        IdealistaCustomer doc = IdealistaUtils.read(new File(args[0]));
+        // read file into a IdealistaDocument
+        IdealistaDocument doc = IdealistaUtils.read(new File(args[0]));
 
-        // convert IdealistaCustomer into a Customer object
+        // convert IdealistaDocument into a Customer object
         Customer customer = doc.getObject();
 
         System.out.println("processing customer " +
@@ -422,13 +422,13 @@ Writing JSON in *Idealista* format
 
 After a `org.openestate.io.idealista.json.Customer` object was created, it can be converted into a `org.openestate.io.idealista.ImmobarItDocument` with the static `newDocument()` function.
 
-The class `org.openestate.io.idealista.IdealistaCustomer` provides a `write()` function, that finally writes the contents of the `Customer` object as JSON into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
+The class `org.openestate.io.idealista.IdealistaDocument` provides a `write()` function, that finally writes the contents of the `Customer` object as JSON into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
 import java.io.File;
 import java.io.OutputStream;
 import java.io.Writer;
-import org.openestate.io.idealista.IdealistaCustomer;
+import org.openestate.io.idealista.IdealistaDocument;
 import org.openestate.io.idealista.json.Customer;
 
 public class IdealistaWritingExample {
@@ -442,7 +442,7 @@ public class IdealistaWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void write(Customer customer, File file) throws Exception {
-        new IdealistaCustomer(customer)
+        new IdealistaDocument(customer)
                 .write(file, PRETTY_PRINT);
     }
 
@@ -454,7 +454,7 @@ public class IdealistaWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void write(Customer customer, OutputStream output) throws Exception {
-        new IdealistaCustomer(customer)
+        new IdealistaDocument(customer)
                 .write(output, PRETTY_PRINT);
     }
 
@@ -466,7 +466,7 @@ public class IdealistaWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void write(Customer customer, Writer output) throws Exception {
-        new IdealistaCustomer(customer)
+        new IdealistaDocument(customer)
                 .write(output, PRETTY_PRINT);
     }
 
@@ -477,7 +477,7 @@ public class IdealistaWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(Customer customer) throws Exception {
-        System.out.println(new IdealistaCustomer(customer)
+        System.out.println(new IdealistaDocument(customer)
                 .writeToString(PRETTY_PRINT));
     }
 }
