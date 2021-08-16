@@ -50,7 +50,7 @@ public class ImmobiliareItReadingExample {
 }
 ```
 
-See a full example at [`ImmobiliareItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItReadingExample.java).
+See a full example at [`ImmobiliareItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItReadingExample.java).
 
 
 Accessing XML data in *immobiliare.it* format
@@ -296,7 +296,7 @@ public class ImmobiliareItWritingExample {
 }
 ```
 
-See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).
+See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).
 
 
 Writing XML in *immobiliare.it* format
@@ -371,4 +371,4 @@ public class ImmobiliareItWritingExample {
 }
 ```
 
-See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).
+See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).

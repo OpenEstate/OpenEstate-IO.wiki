@@ -46,7 +46,7 @@ public class CasaItReadingExample {
 }
 ```
 
-See a full example at [`CasaItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/CasaItReadingExample.java).
+See a full example at [`CasaItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/CasaItReadingExample.java).
 
 
 Accessing XML data in *casa.it* format
@@ -176,7 +176,7 @@ public class CasaItWritingExample {
 }
 ```
 
-See a full example at [`CasaItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/CasaItWritingExample.java).
+See a full example at [`CasaItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/CasaItWritingExample.java).
 
 
 Writing XML in *casa.it* format
@@ -251,4 +251,4 @@ public class CasaItWritingExample {
 }
 ```
 
-See a full example at [`CasaItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/CasaItWritingExample.java).
+See a full example at [`CasaItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/CasaItWritingExample.java).

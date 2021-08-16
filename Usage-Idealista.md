@@ -151,7 +151,7 @@ public class IdealistaReadingExample {
 }
 ```
 
-See a full example at [`IdealistaReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/IdealistaReadingExample.java).
+See a full example at [`IdealistaReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/IdealistaReadingExample.java).
 
 
 Accessing JSON data in *Idealista* format
@@ -414,7 +414,7 @@ public class IdealistaWritingExample {
 }
 ```
 
-See a full example at [`IdealistaWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/IdealistaWritingExample.java).
+See a full example at [`IdealistaWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/IdealistaWritingExample.java).
 
 
 Writing JSON in *Idealista* format
@@ -485,5 +485,5 @@ public class IdealistaWritingExample {
 }
 ```
 
-See a full example at [`IdealistaWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/IdealistaWritingExample.java).
+See a full example at [`IdealistaWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/IdealistaWritingExample.java).
  

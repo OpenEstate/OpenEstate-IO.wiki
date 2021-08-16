@@ -65,7 +65,7 @@ public class Is24XmlReadingExample {
 }
 ```
 
-See a full example at [`Is24XmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/Is24XmlReadingExample.java).
+See a full example at [`Is24XmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/Is24XmlReadingExample.java).
 
 
 Accessing XML data in *IS24-XML* format
@@ -343,7 +343,7 @@ public class Is24XmlWritingExample {
 }
 ```
 
-See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
+See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
 
 
 Writing XML in *IS24-XML* format
@@ -418,4 +418,4 @@ public class Is24XmlWritingExample {
 }
 ```
 
-See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
+See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
