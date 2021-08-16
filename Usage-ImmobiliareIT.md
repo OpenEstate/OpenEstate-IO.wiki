@@ -5,318 +5,370 @@ How to use *immobiliare.it* format
 Reading XML in *immobiliare.it* format
 --------------------------------------
 
-The class `org.openestate.io.immobiliare_it.ImmobiliareItUtils` provides a
-static `createDocument()` function to read XML data in *immobiliare.it* format
-from a `java.io.File`, `java.io.InputStream`, `java.lang.String` or
-`org.w3c.dom.Document` into a
-`org.openestate.io.immobiliare_it.ImmobiliareItDocument`.
+The class `org.openestate.io.immobiliare_it.ImmobiliareItUtils` provides a static `createDocument()` function to read XML data in *immobiliare.it* format from a `java.io.File`, `java.io.InputStream`, `java.lang.String` or `org.w3c.dom.Document` into a `org.openestate.io.immobiliare_it.ImmobiliareItDocument`.
 
 ```java
 import java.io.File;
-import org.apache.commons.lang3.StringUtils;
 import org.openestate.io.immobiliare_it.ImmobiliareItDocument;
 import org.openestate.io.immobiliare_it.ImmobiliareItUtils;
+import org.openestate.io.immobiliare_it.xml.Descriptions;
 import org.openestate.io.immobiliare_it.xml.Feed;
-import org.openestate.io.immobiliare_it.xml.Feed.Properties.Property;
+import org.openestate.io.immobiliare_it.xml.Property;
 
-public static void main( String[] args )
-{
-  if (args.length<1)
-  {
-    System.err.println( "No file was specified!" );
-    System.exit( 1 );
-  }
+public class ImmobiliareItReadingExample {
+    public static void main(String[] args) throws Exception {
+        if (args.length < 1) {
+            System.err.println("No file was specified!");
+            System.exit(1);
+        }
 
-  // read file into a ImmobiliareItDocument
-  ImmobiliareItDocument doc = ImmobiliareItUtils.createDocument( new File( args[0] ) );
+        // read file into a ImmobiliareItDocument
+        ImmobiliareItDocument doc = ImmobiliareItUtils.createDocument(new File(args[0]));
 
-  // convert ImmobiliareItDocument into a Java object
-  Feed feed = doc.toObject();
+        // convert ImmobiliareItDocument into a Java object
+        Feed feed = doc.toObject();
 
-  // now we can access the XML content through ordinary Java objects
-  if (feed.getProperties()!=null)
-  {
-    for (Property object : feed.getProperties().getProperty())
-    {
-      // get object nr
-      String objectNr = StringUtils.trimToNull( object.getUniqueId() );
-      if (objectNr==null) objectNr = "???";
+        // now we can access the XML content through ordinary Java objects
+        if (feed.getProperties() != null) {
+            for (Property object : feed.getProperties().getProperty()) {
+                // get object nr
+                String objectNr = object.getUniqueId();
 
-      // get object description
-      String objectInfo = (object.getFeatures()!=null && !object.getFeatures().getDescription().isEmpty())?
-        StringUtils.trimToNull( object.getFeatures().getDescription().get( 0 ).getValue() ): null;
-      if (objectInfo==null) objectInfo = "???";
+                // get object description
+                Descriptions descriptions = (object.getFeatures() != null) ?
+                        object.getFeatures().getDescriptions() :
+                        null;
+                String objectInfo = (descriptions != null && !descriptions.getDescription().isEmpty()) ?
+                        descriptions.getDescription().get(0).getContent() : null;
 
-      // print object informations to console
-      System.out.println( "> found object "
-        + "'" + objectNr + "': " + objectInfo );
+                // print object information to console
+                System.out.println("> found object "
+                        + "'" + objectNr + "': " + objectInfo);
+            }
+        }
     }
-  }
 }
 ```
 
-See a full example at [`ImmobiliareItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.4/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItReadingExample.java).
+See a full example at [`ImmobiliareItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItReadingExample.java).
 
 
 Accessing XML data in *immobiliare.it* format
 ---------------------------------------------
 
-The class `org.openestate.io.immobiliare_it.xml.Feed` is equivalent to a
-`<feed>` root element in a *immobiliare.it* document. For example the following
-code creates a *immobiliare.it* document programmatically:
+The class `org.openestate.io.immobiliare_it.xml.Feed` is equivalent to a `<feed>` root element in a *immobiliare.it* document. For example the following code creates a *immobiliare.it* document programmatically:
 
 ```java
+import com.thedeanda.lorem.Lorem;
+import com.thedeanda.lorem.LoremIpsum;
+import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.util.Calendar;
 import java.util.Currency;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.RandomUtils;
-import org.apache.commons.lang3.StringUtils;
 import org.openestate.io.immobiliare_it.ImmobiliareItDocument;
 import org.openestate.io.immobiliare_it.ImmobiliareItUtils;
-import org.openestate.io.immobiliare_it.xml.Box;
-import org.openestate.io.immobiliare_it.xml.BusinessElement;
-import org.openestate.io.immobiliare_it.xml.ClassEnergy;
-import org.openestate.io.immobiliare_it.xml.Clazz;
+import org.openestate.io.immobiliare_it.xml.ClassType;
+import org.openestate.io.immobiliare_it.xml.DescriptionType;
+import org.openestate.io.immobiliare_it.xml.Document;
+import org.openestate.io.immobiliare_it.xml.Extended;
 import org.openestate.io.immobiliare_it.xml.Feed;
-import org.openestate.io.immobiliare_it.xml.Feed.Properties.Property;
-import org.openestate.io.immobiliare_it.xml.Floor;
-import org.openestate.io.immobiliare_it.xml.Furniture;
-import org.openestate.io.immobiliare_it.xml.Garden;
-import org.openestate.io.immobiliare_it.xml.Heat;
-import org.openestate.io.immobiliare_it.xml.Kitchen;
-import org.openestate.io.immobiliare_it.xml.LocationStructure.Locality.Neighbourhood.LocationNeighbourhoodType;
-import org.openestate.io.immobiliare_it.xml.Operation;
+import org.openestate.io.immobiliare_it.xml.FurnitureType;
+import org.openestate.io.immobiliare_it.xml.GardenType;
+import org.openestate.io.immobiliare_it.xml.KitchenType;
+import org.openestate.io.immobiliare_it.xml.NationCodeType;
+import org.openestate.io.immobiliare_it.xml.ObjectFactory;
+import org.openestate.io.immobiliare_it.xml.OperationType;
 import org.openestate.io.immobiliare_it.xml.OwnershipType;
-import org.openestate.io.immobiliare_it.xml.PictureExtended;
-import org.openestate.io.immobiliare_it.xml.PictureProject;
-import org.openestate.io.immobiliare_it.xml.PropertyType;
-import org.openestate.io.immobiliare_it.xml.PropertyTypeBusiness;
-import org.openestate.io.immobiliare_it.xml.PropertyTypeSimple;
-import org.openestate.io.immobiliare_it.xml.Rental;
-import org.openestate.io.immobiliare_it.xml.Status;
+import org.openestate.io.immobiliare_it.xml.Picture;
+import org.openestate.io.immobiliare_it.xml.Property;
+import org.openestate.io.immobiliare_it.xml.RentalType;
+import org.openestate.io.immobiliare_it.xml.StatusType;
 import org.openestate.io.immobiliare_it.xml.TerrainType;
-import org.openestate.io.immobiliare_it.xml.VideoProject;
-import org.openestate.io.immobiliare_it.xml.VideoType;
-import org.openestate.io.immobiliare_it.xml.YesNoReady;
-import org.openestate.io.immobiliare_it.xml.types.Category;
-import org.openestate.io.immobiliare_it.xml.types.EnergyUnit;
-import org.openestate.io.immobiliare_it.xml.types.LandSizeUnit;
-import org.openestate.io.immobiliare_it.xml.types.SizeUnit;
+import org.openestate.io.immobiliare_it.xml.Transaction;
+import org.openestate.io.immobiliare_it.xml.Video;
+import org.openestate.io.immobiliare_it.xml.YesNoReadyType;
+import org.openestate.io.immobiliare_it.xml.types.SizeUnitType;
 
-public static void main( String[] args )
-{
-  // create a Feed object with some example data
-  // this object corresponds to the <feed> root element in XML
-  Feed feed = ImmobiliareItUtils.getFactory().createFeed();
+public class ImmobiliareItWritingExample {
+    private final static ObjectFactory FACTORY = ImmobiliareItUtils.getFactory();
+    private final static Lorem RANDOMIZER = new LoremIpsum();
 
-  // append some example objects to the Feed object
-  feed.setProperties( ImmobiliareItUtils.getFactory().createFeedProperties() );
-  feed.getProperties().getProperty().add( createProperty() );
-  feed.getProperties().getProperty().add( createProperty() );
+    public static void main(String[] args) {
+        // create a Feed object with some example data
+        // this object corresponds to the <feed> root element in XML
+        Feed feed = FACTORY.createFeed();
 
-  // now make something useful with the object
-}
+        // append some example objects to the Feed object
+        feed.setProperties(FACTORY.createProperties());
+        int propertyCount = RandomUtils.nextInt(3, 5);
+        for (int i = 0; i < propertyCount; i++) {
+            feed.getProperties().getProperty().add(createProperty());
+        }
 
-protected static Property createProperty()
-{
-  // create an example real estate for rent
-  Property obj = ImmobiliareItUtils.getFactory().createFeedPropertiesProperty();
-  obj.setBuildingStatus( Status.ABITABILE );
-  obj.setCategory( Category.COMMERCIALE );
-  obj.setDateExpiration( Calendar.getInstance() );
-  obj.setDateUpdated( Calendar.getInstance() );
-  obj.setOperation( Operation.WRITE );
-  obj.setUniqueId( RandomStringUtils.randomAlphanumeric( 5 ) );
+        // now make something useful with the object
+    }
 
-  obj.setAgent( ImmobiliareItUtils.getFactory().createFeedPropertiesPropertyAgent() );
-  obj.getAgent().setEmail( "agency@test.org" );
-  obj.getAgent().setOfficeName( "agency name" );
+    /**
+     * Create a {@link Property} with some example data.
+     *
+     * @return created example object
+     */
+    private static Property createProperty() {
+        // create an example real estate for rent
+        Property obj = FACTORY.createProperty();
+        obj.setUniqueId(RandomStringUtils.randomAlphanumeric(5));
+        obj.setDateUpdated(Calendar.getInstance());
+        obj.setDateExpiration(Calendar.getInstance());
+        obj.setOperation(randomValue(OperationType.values()));
 
-  obj.setBlueprints( ImmobiliareItUtils.getFactory().createFeedPropertiesPropertyBlueprints() );
-  obj.getBlueprints().getBlueprint().add( createPictureExtended() );
-  obj.getBlueprints().getBlueprint().add( createPictureExtended() );
-  obj.getBlueprints().getBlueprint().add( createPictureExtended() );
+        // add agent
+        obj.setAgent(FACTORY.createAgent());
+        obj.getAgent().setEmail(RANDOMIZER.getEmail());
+        obj.getAgent().setOfficeName(RANDOMIZER.getName());
 
-  obj.setBuilding( ImmobiliareItUtils.getFactory().createBuilding() );
-  obj.getBuilding().setCategory( Category.COMMERCIALE );
-  obj.getBuilding().setClazz( Clazz.SIGNORILE);
-  obj.getBuilding().setDetail( PropertyTypeBusiness.ALBERGO);
-  obj.getBuilding().setStatus( Status.DISCRETO );
-  obj.getBuilding().setType( PropertyType.BUNGALOW);
+        // add a transaction
+        obj.setTransactions(FACTORY.createTransactions());
+        Transaction transaction = FACTORY.createTransaction();
+        transaction.setAuction(RandomUtils.nextBoolean());
+        transaction.setForRevenue(RandomUtils.nextBoolean());
+        transaction.setOwnership(randomValue(OwnershipType.values()));
+        transaction.setPrice(FACTORY.createPriceType());
+        transaction.getPrice().setCurrency(Currency.getInstance("EUR"));
+        transaction.getPrice().setReserved(RandomUtils.nextBoolean());
+        transaction.getPrice().setValue(BigInteger.valueOf(RandomUtils.nextLong(100, 10000)));
+        transaction.setType(RANDOMIZER.getWords(1, 3));
+        obj.getTransactions().getTransaction().add(transaction);
 
-  obj.setExtraFeatures( ImmobiliareItUtils.getFactory().createFeedPropertiesPropertyExtraFeatures() );
-  obj.getExtraFeatures().setAirConditioning( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getExtraFeatures().setBalcony( RandomUtils.nextInt( 0, 2 )==1);
-  obj.getExtraFeatures().setBathrooms( RandomUtils.nextLong( 1, 5 ) );
-  obj.getExtraFeatures().setBeamHeight( RandomUtils.nextLong( 1, 10 ) );
-  obj.getExtraFeatures().setBedrooms( RandomUtils.nextLong( 1, 5 ) );
-  obj.getExtraFeatures().setBuildYear( RandomUtils.nextInt( 1900, 2000 ) );
-  obj.getExtraFeatures().setDocDescription( "some descriptions" );
-  obj.getExtraFeatures().setDocSpecification( "some specifications" );
-  obj.getExtraFeatures().setElevator( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getExtraFeatures().setFloorplannerUrl( "http://floorplanner-url.it/" );
-  obj.getExtraFeatures().setFreeConditions( "free conditions" );
-  obj.getExtraFeatures().setFurniture( Furniture.PARZIALMENTE_ARREDATO );
-  obj.getExtraFeatures().setGarden( Garden.NESSUNO );
-  obj.getExtraFeatures().setHeating( Heat.AUTONOMO );
-  obj.getExtraFeatures().setKitchen( Kitchen.SEMI_ABITABILE );
-  obj.getExtraFeatures().setNet( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getExtraFeatures().setNumFloors( RandomUtils.nextLong( 1, 5 ) );
-  obj.getExtraFeatures().setOverheadCrane( YesNoReady.READY );
-  obj.getExtraFeatures().setReception( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getExtraFeatures().setRentContract( Rental.LIBERO );
-  obj.getExtraFeatures().setSecurityAlarm( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getExtraFeatures().setTerrace( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getExtraFeatures().setVirtualTour( "virtual tour" );
+        // add information about the building
+        obj.setBuilding(FACTORY.createBuilding());
+        obj.getBuilding().setClazz(randomValue(ClassType.values()));
+        obj.getBuilding().setStatus(randomValue(StatusType.values()));
 
-  obj.getExtraFeatures().setAdditionalCosts( ImmobiliareItUtils.getFactory().createAdditionalCostsType() );
-  obj.getExtraFeatures().getAdditionalCosts().setCurrency( Currency.getInstance( "EUR" ) );
-  obj.getExtraFeatures().getAdditionalCosts().setValue( RandomUtils.nextLong( 0, 5000 ) );
+        // add some terrains to the building
+        obj.getBuilding().setTerrains(FACTORY.createTerrains());
+        int terrainCount = RandomUtils.nextInt(2, 5);
+        for (int i = 0; i < terrainCount; i++) {
+            obj.getBuilding().getTerrains().getTerrain().add(randomValue(TerrainType.values()));
+        }
 
-  obj.getExtraFeatures().setExternalArea( ImmobiliareItUtils.getFactory().createLandSizeType() );
-  obj.getExtraFeatures().getExternalArea().setUnit( LandSizeUnit.M2 );
-  obj.getExtraFeatures().getExternalArea().setValue( RandomUtils.nextLong( 50, 5000 ) );
+        // add some features
+        obj.setFeatures(FACTORY.createFeaturesProperty());
+        obj.getFeatures().setDescriptions(FACTORY.createDescriptions());
+        for (NationCodeType lang : NationCodeType.values()) {
+            obj.getFeatures().getDescriptions().getDescription().add(createDescription(lang));
+        }
+        obj.getFeatures().setSize(FACTORY.createSizeType());
+        obj.getFeatures().getSize().setUnit(randomValue(SizeUnitType.values()));
+        obj.getFeatures().getSize().setValue(BigInteger.valueOf(RandomUtils.nextLong(100, 1000)));
 
-  obj.getExtraFeatures().setFloor( ImmobiliareItUtils.getFactory().createFloor() );
-  obj.getExtraFeatures().getFloor().setType( Floor.FloorType.INTERMEDIO );
-  obj.getExtraFeatures().getFloor().setValue( RandomUtils.nextLong( 0, 10 ) );
+        // add some extra features
+        obj.setExtraFeatures(FACTORY.createExtraFeatures());
+        obj.getExtraFeatures().setAdditionalCosts(FACTORY.createAdditionalCostsType());
+        obj.getExtraFeatures().getAdditionalCosts().setCurrency(Currency.getInstance("EUR"));
+        obj.getExtraFeatures().getAdditionalCosts().setValue(BigDecimal.valueOf(RandomUtils.nextDouble(50, 1000)));
+        obj.getExtraFeatures().setBalcony(RandomUtils.nextBoolean());
+        obj.getExtraFeatures().setBedrooms(BigInteger.valueOf(RandomUtils.nextLong(1, 5)));
+        obj.getExtraFeatures().setBuildYear(RandomUtils.nextInt(1990, 2020));
+        obj.getExtraFeatures().setElevator(RandomUtils.nextBoolean());
+        obj.getExtraFeatures().setFloorplannerUrl("https://floorplanner-url.it/" + RandomStringUtils.randomAlphanumeric(5));
+        obj.getExtraFeatures().setFreeConditions(RANDOMIZER.getWords(5, 10));
+        obj.getExtraFeatures().setFurniture(randomValue(FurnitureType.values()));
+        obj.getExtraFeatures().setGarden(randomValue(GardenType.values()));
+        obj.getExtraFeatures().setKitchen(randomValue(KitchenType.values()));
+        obj.getExtraFeatures().setNet(RandomUtils.nextBoolean());
+        obj.getExtraFeatures().setNumFloors(BigInteger.valueOf(RandomUtils.nextLong(1, 5)));
+        obj.getExtraFeatures().setOverheadCrane(randomValue(YesNoReadyType.values()));
+        obj.getExtraFeatures().setReception(RandomUtils.nextBoolean());
+        obj.getExtraFeatures().setRentContract(randomValue(RentalType.values()));
+        obj.getExtraFeatures().setSecurityAlarm(RandomUtils.nextBoolean());
+        obj.getExtraFeatures().setTerrace(RandomUtils.nextBoolean());
 
-  obj.getExtraFeatures().setGarage( ImmobiliareItUtils.getFactory().createBox() );
-  obj.getExtraFeatures().getGarage().setType( Box.BoxType.POSTO_AUTO );
-  obj.getExtraFeatures().getGarage().setValue( RandomUtils.nextLong( 0, 10 ) );
+        // add some extended attributes
+        obj.setExtended(FACTORY.createExtended());
+        obj.getExtended().setAmountBalcony(BigInteger.valueOf(RandomUtils.nextLong(1, 5)));
+        obj.getExtended().setAmountBedrooms(BigInteger.valueOf(RandomUtils.nextLong(1, 5)));
+        obj.getExtended().setAmountOtherRooms(BigInteger.valueOf(RandomUtils.nextLong(1, 5)));
+        obj.getExtended().setAmountParking(BigInteger.valueOf(RandomUtils.nextLong(1, 5)));
+        obj.getExtended().setAmountTerrace(BigInteger.valueOf(RandomUtils.nextLong(1, 5)));
+        obj.getExtended().setBasement(RandomUtils.nextBoolean());
+        obj.getExtended().setCloset(RandomUtils.nextBoolean());
+        obj.getExtended().setExternalFrames(randomValue(Extended.ExternalFrames.values()));
+        obj.getExtended().setFireplace(RandomUtils.nextBoolean());
+        obj.getExtended().setSwimmingPool(RandomUtils.nextBoolean());
+        obj.getExtended().setTv(randomValue(Extended.Tv.values()));
 
-  obj.getExtraFeatures().setOfficeSize( ImmobiliareItUtils.getFactory().createSizeType() );
-  obj.getExtraFeatures().getOfficeSize().setUnit( SizeUnit.M2 );
-  obj.getExtraFeatures().getOfficeSize().setValue( RandomUtils.nextLong( 5, 50 ) );
+        // add some pictures
+        obj.setPictures(FACTORY.createPictures());
+        int pictureCount = RandomUtils.nextInt(2, 5);
+        for (int i = 0; i < pictureCount; i++) {
+            obj.getPictures().getPicture().add(createPicture(i));
+        }
 
-  obj.setFeatures( ImmobiliareItUtils.getFactory().createFeedPropertiesPropertyFeatures() );
-  obj.getFeatures().setEnergyClass( ClassEnergy.D );
-  obj.getFeatures().setRooms( RandomUtils.nextInt( 1, 5 ) );
+        // add some blueprints
+        obj.setBlueprints(FACTORY.createBlueprints());
+        int blueprintCount = RandomUtils.nextInt(2, 5);
+        for (int i = 0; i < blueprintCount; i++) {
+            obj.getBlueprints().getBlueprint().add(createPicture(i));
+        }
 
-  obj.getFeatures().setEnergyPerformance( ImmobiliareItUtils.getFactory().createClassEnergyPerformance() );
-  obj.getFeatures().getEnergyPerformance().setCertified( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getFeatures().getEnergyPerformance().setUnit( EnergyUnit.KWH_M2ANNO );
-  obj.getFeatures().getEnergyPerformance().setValue( "energy performance" );
+        // add some videos
+        obj.setVideos(FACTORY.createVideos());
+        int videoCount = RandomUtils.nextInt(2, 5);
+        for (int i = 0; i < videoCount; i++) {
+            obj.getVideos().getVideo().add(createVideo(i));
+        }
 
-  obj.getFeatures().setPrice( ImmobiliareItUtils.getFactory().createPriceType() );
-  obj.getFeatures().getPrice().setCurrency( Currency.getInstance( "EUR" ) );
-  obj.getFeatures().getPrice().setReserved( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getFeatures().getPrice().setValue( RandomUtils.nextLong( 500, 5000000 ) );
+        // add some documents
+        obj.setDocuments(FACTORY.createDocuments());
+        int documentCount = RandomUtils.nextInt(2, 5);
+        for (int i = 0; i < documentCount; i++) {
+            obj.getDocuments().getDocument().add(createDocument(i));
+        }
 
-  obj.getFeatures().setSize( ImmobiliareItUtils.getFactory().createSizeType() );
-  obj.getFeatures().getSize().setUnit( SizeUnit.M2 );
-  obj.getFeatures().getSize().setValue( RandomUtils.nextLong( 50, 5000 ) );
+        return obj;
+    }
 
-  obj.setLocation( ImmobiliareItUtils.getFactory().createLocationStructure() );
-  obj.getLocation().setAdministrativeArea( "administrative area" );
-  obj.getLocation().setCountryCode( "DE" );
+    /**
+     * Create a {@link DescriptionType} with some example data.
+     *
+     * @return created example object
+     */
+    private static DescriptionType createDescription(NationCodeType lang) {
+        DescriptionType description = FACTORY.createDescriptionType();
+        description.setNative(RandomUtils.nextBoolean());
+        description.setLanguage(lang);
+        description.setContent(RANDOMIZER.getWords(10, 100));
+        description.setTitle(RANDOMIZER.getWords(2, 10));
+        return description;
+    }
 
-  obj.getLocation().setCity( ImmobiliareItUtils.getFactory().createLocationStructureCity() );
-  obj.getLocation().getCity().setCode( 0L );
-  obj.getLocation().getCity().setValue( "Berlin" );
+    /**
+     * Create a {@link Document} with some example data.
+     *
+     * @return created example object
+     */
+    private static Document createDocument(int position) {
+        Document doc = FACTORY.createDocument();
+        doc.setPosition(BigInteger.valueOf(position));
+        doc.setUrl("https://www.example.com/document-" + position + ".pdf");
+        doc.setMimetype("application/pdf");
+        return doc;
+    }
 
-  obj.getLocation().setLocality( ImmobiliareItUtils.getFactory().createLocationStructureLocality() );
-  obj.getLocation().getLocality().setLatitude( RandomUtils.nextDouble( 0, 90 ) );
-  obj.getLocation().getLocality().setLongitude( RandomUtils.nextDouble( 0, 90 ) );
-  obj.getLocation().getLocality().setPostalCode( "13125" );
+    /**
+     * Create a {@link Picture} with some example data.
+     *
+     * @return created example object
+     */
+    private static Picture createPicture(int position) {
+        Picture pic = FACTORY.createPicture();
+        pic.setPosition(BigInteger.valueOf(position));
+        pic.setUrl("https://www.example.com/image-" + position + ".jpg");
+        return pic;
+    }
 
-  obj.getLocation().getLocality().setNeighbourhood( ImmobiliareItUtils.getFactory().createLocationStructureLocalityNeighbourhood() );
-  obj.getLocation().getLocality().getNeighbourhood().setId( 0L );
-  obj.getLocation().getLocality().getNeighbourhood().setType( LocationNeighbourhoodType.DISTRICT );
-  obj.getLocation().getLocality().getNeighbourhood().setValue( "about the neighbourhood" );
+    /**
+     * Create a {@link Video} with some example data.
+     *
+     * @return created example object
+     */
+    private static Video createVideo(int position) {
+        Video video = FACTORY.createVideo();
+        video.setType(Video.Type.REMOTE);
+        video.setValue("https://www.example.com/video-" + position + ".mp4");
+        return video;
+    }
 
-  obj.getLocation().getLocality().setThoroughfare( ImmobiliareItUtils.getFactory().createLocationStructureLocalityThoroughfare() );
-  obj.getLocation().getLocality().getThoroughfare().setDisplay( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getLocation().getLocality().getThoroughfare().setValue( "about thoroughfare" );
-
-  obj.getLocation().setSubAdministrativeArea( ImmobiliareItUtils.getFactory().createLocationStructureSubAdministrativeArea() );
-  obj.getLocation().getSubAdministrativeArea().setCode( RandomStringUtils.randomAlphanumeric( 5 ) );
-  obj.getLocation().getSubAdministrativeArea().setValue( "Berlin" );
-
-  obj.setPictures( ImmobiliareItUtils.getFactory().createFeedPropertiesPropertyPictures() );
-  obj.getPictures().getPictureUrlAndPicture().add( createPicture() );
-  obj.getPictures().getPictureUrlAndPicture().add( createPicture() );
-  obj.getPictures().getPictureUrlAndPicture().add( createPicture() );
-
-  obj.setPropertyType( ImmobiliareItUtils.getFactory().createProptype() );
-  obj.getPropertyType().setBusinessType( ImmobiliareItUtils.getFactory().createBusinessElement() );
-  obj.getPropertyType().getBusinessType().setCategory( BusinessElement.BusinessElementCategory.IMMOBILE );
-  obj.getPropertyType().getBusinessType().setValue( PropertyTypeBusiness.ALTRO );
-  obj.getPropertyType().setTerrains( ImmobiliareItUtils.getFactory().createTerrains() );
-  obj.getPropertyType().getTerrains().getTerrain().add( TerrainType.SEMINATIVO );
-  obj.getPropertyType().setType( PropertyTypeSimple.CASA_INDIPENDENTE );
-
-  obj.setTransactionType( ImmobiliareItUtils.getFactory().createTransactionType() );
-  obj.getTransactionType().setAuction( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getTransactionType().setOwnership( OwnershipType.PARZIALE );
-  obj.getTransactionType().setValue( "notes about transaction" );
-
-  obj.setVideos( ImmobiliareItUtils.getFactory().createFeedPropertiesPropertyVideos() );
-  obj.getVideos().getVideo().add( createVideo() );
-  obj.getVideos().getVideo().add( createVideo() );
-
-  return obj;
-}
-
-protected static PictureProject createPicture()
-{
-  PictureProject pic = ImmobiliareItUtils.getFactory().createPictureProject();
-  pic.setPosition( RandomUtils.nextLong( 0, 100 ) );
-  pic.setValue( "image-" + RandomUtils.nextInt( 0, 999 ) + ".jpg" );
-  return pic;
-}
-
-protected static PictureExtended createPictureExtended()
-{
-  PictureExtended pic = ImmobiliareItUtils.getFactory().createPictureExtended();
-  pic.setPosition( RandomUtils.nextLong( 0, 100 ) );
-  pic.setValue( "image-" + RandomUtils.nextInt( 0, 999 ) + ".jpg" );
-  pic.setUrl( "http://mywebsite.org/" + pic.getValue() );
-  return pic;
-}
-
-protected static VideoProject createVideo()
-{
-  VideoProject video = ImmobiliareItUtils.getFactory().createVideoProject();
-  video.setType( VideoType.LOCAL );
-  video.setValue( "video-" + RandomUtils.nextInt( 0, 999 ) + ".mp4" );
-  return video;
+    /**
+     * Get a random value from an array.
+     *
+     * @param values array containing values to select from
+     * @param <T>    type of contained values
+     * @return randomly selected value
+     */
+    private static <T> T randomValue(T[] values) {
+        return (values != null && values.length > 0) ?
+                values[RandomUtils.nextInt(0, values.length)] :
+                null;
+    }
 }
 ```
 
-See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.4/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).
+See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).
 
 
 Writing XML in *immobiliare.it* format
 --------------------------------------
 
-After a `org.openestate.io.immobiliare_it.xml.Feed` object was created, it can
-be converted into a `org.openestate.io.immobiliare_it.ImmobiliareItDocument`
-with the static `newDocument()` function.
+After a `org.openestate.io.immobiliare_it.xml.Feed` object was created, it can be converted into a `org.openestate.io.immobiliare_it.ImmobiliareItDocument` with the static `newDocument()` function.
 
-The class `org.openestate.io.immobiliare_it.ImmobiliareItDocument` provides a
-`toXml()` function, that finally writes the contents of the `Feed` object as XML
-into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
+The class `org.openestate.io.immobiliare_it.ImmobiliareItDocument` provides a `toXml()` function, that finally writes the contents of the `Feed` object as XML into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
 import java.io.File;
+import java.io.OutputStream;
+import java.io.Writer;
 import org.openestate.io.immobiliare_it.ImmobiliareItDocument;
 import org.openestate.io.immobiliare_it.xml.Feed;
 
-protected static void write( Feed feed, File file )
-{
-  try
-  {
-    ImmobiliareItDocument doc = ImmobiliareItDocument.newDocument( feed );
-    doc.toXml( file );
-  }
-  catch (Exception ex)
-  {
-    System.err.println( "Can't write document into a file!" );
-    System.err.println( "> " + ex.getLocalizedMessage(), ex );
-    System.exit( 1 );
-  }
+public class ImmobiliareItWritingExample {
+    private final static boolean PRETTY_PRINT = true;
+
+    /**
+     * Convert a {@link Feed} to XML and write it into a {@link File}.
+     *
+     * @param feed Java object representing the XML root element
+     * @param file the file, where the document is written to
+     * @throws Exception if the document can't be written
+     */
+    private static void write(Feed feed, File file) throws Exception {
+        ImmobiliareItDocument
+            .newDocument(feed)
+            .toXml(file, PRETTY_PRINT);
+    }
+
+    /**
+     * Convert a {@link Feed} to XML and write it into an {@link OutputStream}.
+     *
+     * @param feed   Java object representing the XML root element
+     * @param output the stream, where the document is written to
+     * @throws Exception if the document can't be written
+     */
+    private static void write(Feed feed, OutputStream output) throws Exception {
+        ImmobiliareItDocument
+            .newDocument(feed)
+            .toXml(output, PRETTY_PRINT);
+    }
+
+    /**
+     * Convert a {@link Feed} to XML and write it into a {@link Writer}.
+     *
+     * @param feed   Java object representing the XML root element
+     * @param output the writer, where the document is written to
+     * @throws Exception if the document can't be written
+     */
+    private static void write(Feed feed, Writer output) throws Exception {
+        ImmobiliareItDocument
+            .newDocument(feed)
+            .toXml(output, PRETTY_PRINT);
+    }
+
+    /**
+     * Convert a {@link Feed} to XML and print the results to the console.
+     *
+     * @param feed Java object representing the XML root element
+     * @throws Exception if the document can't be written
+     */
+    private static void writeToConsole(Feed feed) throws Exception {
+        System.out.println(
+            ImmobiliareItDocument
+                .newDocument(feed)
+                .toXmlString(PRETTY_PRINT)
+        );
+    }
 }
 ```
 
-See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.4/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).
+See a full example at [`ImmobiliareItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/ImmobiliareItWritingExample.java).

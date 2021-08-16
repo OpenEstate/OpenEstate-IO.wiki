@@ -5,94 +5,82 @@ How to use *IS24-XML* format
 Reading XML in *IS24-XML* format
 --------------------------------
 
-The class `org.openestate.io.is24_xml.Is24XmlUtils` provides a static
-`createDocument()` function to read XML data in *IS24-XML* format from a
-`java.io.File`, `java.io.InputStream`, `java.lang.String` or
-`org.w3c.dom.Document` into a `org.openestate.io.is24_xml.Is24XmlDocument`.
+The class `org.openestate.io.is24_xml.Is24XmlUtils` provides a static `createDocument()` function to read XML data in *IS24-XML* format from a `java.io.File`, `java.io.InputStream`, `java.lang.String` or `org.w3c.dom.Document` into a `org.openestate.io.is24_xml.Is24XmlDocument`.
 
 ```java
 import java.io.File;
 import javax.xml.bind.JAXBElement;
-import org.apache.commons.lang3.StringUtils;
 import org.openestate.io.is24_xml.Is24XmlDocument;
 import org.openestate.io.is24_xml.Is24XmlUtils;
 import org.openestate.io.is24_xml.xml.ImmobilieBaseTyp;
 import org.openestate.io.is24_xml.xml.ImmobilienTransferTyp;
 import org.openestate.io.is24_xml.xml.VirtuelleImmobilieBaseTyp;
 
-public static void main( String[] args )
-{
-  if (args.length<1)
-  {
-    System.err.println( "No file was specified!" );
-    System.exit( 1 );
-  }
+public class Is24XmlReadingExample {
+    public static void main(String[] args) throws Exception {
+        if (args.length < 1) {
+            System.err.println("No file was specified!");
+            System.exit(1);
+        }
 
-  // read file into a Is24XmlDocument
-  Is24XmlDocument doc = Is24XmlUtils.createDocument( new File( args[0] ) );
+        // read file into a Is24XmlDocument
+        Is24XmlDocument doc = Is24XmlUtils.createDocument(new File(args[0]));
 
-  // convert Is24XmlDocument into a Java object
-  ImmobilienTransferTyp transfer = doc.toObject();
+        // convert Is24XmlDocument into a Java object
+        ImmobilienTransferTyp transfer = doc.toObject();
 
-  // now we can access the XML content through ordinary Java objects
-  if (transfer.getAnbieter()!=null)
-  {
-    // process objects
-    for (JAXBElement<? extends ImmobilieBaseTyp> i : transfer.getAnbieter().getImmobilie())
-    {
-      ImmobilieBaseTyp obj = i.getValue();
+        // now we can access the XML content through ordinary Java objects
+        if (transfer.getAnbieter() != null) {
+            // process objects
+            for (JAXBElement<? extends ImmobilieBaseTyp> i : transfer.getAnbieter().getImmobilie()) {
+                ImmobilieBaseTyp obj = i.getValue();
 
-      // get object nr
-      String objectNr = (!StringUtils.isBlank( obj.getAnbieterObjektID() ))?
-        obj.getAnbieterObjektID().trim(): "???";
+                // get object nr
+                String objectNr = obj.getAnbieterObjektID();
 
-      // get object title
-      String objectTitle = (!StringUtils.isBlank( obj.getUeberschrift()))?
-        obj.getUeberschrift().trim(): "???";
+                // get object title
+                String objectTitle = obj.getUeberschrift();
 
-      // print object informations to console
-      System.out.println( "> found object '" + objectNr + "' "
-        + "with title '" + objectTitle + "'" );
+                // print object information to console
+                System.out.println("found object " +
+                        "'" + objectNr + "': " + objectTitle);
+            }
+
+            // process virtual objects
+            for (JAXBElement<? extends VirtuelleImmobilieBaseTyp> i : transfer.getAnbieter().getVirtuelleImmobilie()) {
+                VirtuelleImmobilieBaseTyp obj = i.getValue();
+
+                // get object nr
+                String objectNr = obj.getAnbieterObjektID();
+
+                // get object title
+                String objectTitle = obj.getUeberschrift();
+
+                // print object information to console
+                System.out.println("found virtual object " +
+                        "'" + objectNr + "': " + objectTitle);
+            }
+        }
     }
-
-    // process virtual objects
-    for (JAXBElement<? extends VirtuelleImmobilieBaseTyp> i : transfer.getAnbieter().getVirtuelleImmobilie())
-    {
-      VirtuelleImmobilieBaseTyp obj = i.getValue();
-
-      // get object nr
-      String objectNr = (!StringUtils.isBlank( obj.getAnbieterObjektID() ))?
-        obj.getAnbieterObjektID().trim(): "???";
-
-      // get object title
-      String objectTitle = (!StringUtils.isBlank( obj.getUeberschrift()))?
-        obj.getUeberschrift().trim(): "???";
-
-      // print object informations to console
-      System.out.println( "> found virtual object '" + objectNr + "' "
-        + "with title '" + objectTitle + "'" );
-    }
-  }
 }
 ```
 
-See a full example at [`Is24XmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.4/Examples/src/main/java/org/openestate/io/examples/Is24XmlReadingExample.java).
+See a full example at [`Is24XmlReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/Is24XmlReadingExample.java).
 
 
 Accessing XML data in *IS24-XML* format
 ---------------------------------------
 
-The class `org.openestate.io.is24_xml.xml.ImmobilienTransferTyp` is equivalent
-to a `<IS24ImmobilienTransfer>` root element in a *IS24-XML* document. For
-example the following code creates a *IS24-XML* document programmatically:
+The class `org.openestate.io.is24_xml.xml.ImmobilienTransferTyp` is equivalent to a `<IS24ImmobilienTransfer>` root element in a *IS24-XML* document. For example the following code creates a *IS24-XML* document programmatically:
 
 ```java
-import java.net.MalformedURLException;
-import java.net.URL;
+import com.thedeanda.lorem.Lorem;
+import com.thedeanda.lorem.LoremIpsum;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.net.URI;
 import org.apache.commons.lang3.RandomStringUtils;
 import org.apache.commons.lang3.RandomUtils;
-import org.apache.commons.lang3.StringUtils;
-import org.openestate.io.is24_xml.Is24XmlDocument;
 import org.openestate.io.is24_xml.Is24XmlUtils;
 import org.openestate.io.is24_xml.xml.AktionsTyp;
 import org.openestate.io.is24_xml.xml.AusstattungsqualitaetsTyp;
@@ -106,235 +94,328 @@ import org.openestate.io.is24_xml.xml.HeizungsartTyp;
 import org.openestate.io.is24_xml.xml.ISOLaenderCodeTyp;
 import org.openestate.io.is24_xml.xml.ImmobilieBaseTyp;
 import org.openestate.io.is24_xml.xml.ImmobilienTransferTyp;
-import org.openestate.io.is24_xml.xml.ImmobilienTransferTyp.Anbieter;
+import org.openestate.io.is24_xml.xml.MMAnhangArtenTyp;
+import org.openestate.io.is24_xml.xml.MultimediaAnhangTyp;
+import org.openestate.io.is24_xml.xml.ObjectFactory;
 import org.openestate.io.is24_xml.xml.ObjektZustandTyp;
 import org.openestate.io.is24_xml.xml.StatusTyp;
 import org.openestate.io.is24_xml.xml.StellplatzKategorieTyp;
 import org.openestate.io.is24_xml.xml.WaehrungTyp;
 
-public static void main( String[] args )
-{
-  // create a ImmobilienTransferTyp object with some example data
-  // this object corresponds to the <IS24ImmobilienTransfer> root element in XML
-  ImmobilienTransferTyp transfer = Is24XmlUtils.getFactory().createImmobilienTransferTyp();
-  transfer.setEmailBeiFehler( "test@test.org" );
-  transfer.setErstellerSoftware( "OpenEstate-IO" );
-  transfer.setErstellerSoftwareVersion( "1.4" );
-  transfer.setAnbieter( createAnbieter() );
+public class Is24XmlWritingExample {
+    private final static ObjectFactory FACTORY = Is24XmlUtils.getFactory();
+    private final static Lorem RANDOMIZER = new LoremIpsum();
 
-  // now make something useful with the object
-}
+    public static void main(String[] args) {
+        // create a ImmobilienTransferTyp object with some example data
+        // this object corresponds to the <IS24ImmobilienTransfer> root element in XML
+        ImmobilienTransferTyp transfer = FACTORY.createImmobilienTransferTyp();
+        transfer.setEmailBeiFehler(RANDOMIZER.getEmail());
+        transfer.setErstellerSoftware(RANDOMIZER.getName());
+        transfer.setErstellerSoftwareVersion(RandomStringUtils.randomNumeric(2));
+        transfer.setAnbieter(createAnbieter());
 
-protected static Anbieter createAnbieter()
-{
-  // create an example agency
-  Anbieter anbieter = Is24XmlUtils.getFactory().createImmobilienTransferTypAnbieter();
-  anbieter.setScoutKundenID( "123456" );
+        // now make something useful with the object
+    }
 
-  // add some real estates to the agency
-  anbieter.getImmobilie().add( createImmobilieHausKauf() );
-  anbieter.getImmobilie().add( createImmobilieHausKauf() );
-  anbieter.getImmobilie().add( createImmobilieHausMiete() );
-  anbieter.getImmobilie().add( createImmobilieHausMiete() );
+    /**
+     * Create an {@link ImmobilienTransferTyp.Anbieter} with some example data.
+     *
+     * @return created example object
+     */
+    private static ImmobilienTransferTyp.Anbieter createAnbieter() {
+        // create an example agency
+        ImmobilienTransferTyp.Anbieter anbieter = FACTORY.createImmobilienTransferTypAnbieter();
+        anbieter.setScoutKundenID(RandomStringUtils.randomAlphanumeric(2, 5));
 
-  return anbieter;
-}
+        // add some real estates to the agency
+        int hausKaufCount = RandomUtils.nextInt(1, 5);
+        for (int i = 0; i < hausKaufCount; i++) {
+            anbieter.getImmobilie().add(createImmobilieHausKauf());
+        }
 
-protected static HausKauf createImmobilieHausKauf()
-{
-  // create an example real estate
-  HausKauf.Type obj = Is24XmlUtils.getFactory().createHausKaufType();
-  initImmobilie( obj );
+        int hausMieteCount = RandomUtils.nextInt(1, 5);
+        for (int i = 0; i < hausMieteCount; i++) {
+            anbieter.getImmobilie().add(createImmobilieHausMiete());
+        }
 
-  obj.setAlsFerienwohnungGeeignet( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setAnzahlBadezimmer( RandomUtils.nextLong( 1, 5 ) );
-  obj.setAnzahlGaragenStellplaetze( RandomUtils.nextLong( 0, 3 ) );
-  obj.setAnzahlSchlafzimmer( RandomUtils.nextLong( 1, 5 ) );
-  obj.setAusstattungsqualitaet( AusstattungsqualitaetsTyp.LUXUS );
-  obj.setBarrierefrei( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setBaujahr( RandomUtils.nextLong( 1900, 2010 ) );
-  obj.setBauphase( BauphaseTyp.HAUS_FERTIG_GESTELLT );
-  obj.setDenkmalschutzobjekt( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setEtagenzahl( RandomUtils.nextLong( 1, 10 ) );
-  obj.setFreiAb( "notes about availability" );
-  obj.setGaesteWC( RandomUtils.nextInt( 0, 2 )==1);
-  obj.setGrundstuecksFlaeche( RandomUtils.nextDouble( 100, 1500 ) );
-  obj.setHausKategorie( HausKategorienTyp.MEHRFAMILIENHAUS );
-  obj.setHeizungsart( HeizungsartTyp.ETAGENHEIZUNG );
-  obj.setJahrLetzteModernisierung( RandomUtils.nextLong( 1980, 2000 ) );
-  obj.setKeller( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setMitEinliegerwohnung( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setNutzflaeche( RandomUtils.nextDouble( 100, 1000 ) );
-  obj.setObjektzustand( ObjektZustandTyp.NEUWERTIG );
-  obj.setParkplatz( StellplatzKategorieTyp.TIEFGARAGE );
-  obj.setRollstuhlgerecht( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setVermietet( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setWohnflaeche( RandomUtils.nextDouble( 50, 500 ) );
-  obj.setZimmer( RandomUtils.nextDouble( 1, 10 ) );
+        return anbieter;
+    }
 
-  obj.setBefeuerungsArt( Is24XmlUtils.getFactory().createBefeuerungsArtTyp() );
-  obj.getBefeuerungsArt().setOel( Is24XmlUtils.getFactory().createBefeuerungsArtTypOel( Boolean.TRUE ) );
-  obj.getBefeuerungsArt().setGas( Is24XmlUtils.getFactory().createBefeuerungsArtTypGas( Boolean.TRUE ) );
+    /**
+     * Create an {@link HausKauf} with some example data.
+     *
+     * @return created example object
+     */
+    private static HausKauf createImmobilieHausKauf() {
+        // create an example real estate
+        HausKauf.Type obj = FACTORY.createHausKaufType();
+        initImmobilie(obj);
 
-  obj.setEnergieausweis( Is24XmlUtils.getFactory().createEnergieausweisTyp() );
-  obj.getEnergieausweis().setEnergieausweistyp( EnergieausweistypTyp.ENERGIEVERBRAUCHSKENNWERT );
-  obj.getEnergieausweis().setEnergieverbrauchskennwert( RandomUtils.nextDouble( 50, 500 ) );
-  obj.getEnergieausweis().setWarmwasserEnthalten( RandomUtils.nextInt( 0, 2 )==1 );
+        obj.setAlsFerienwohnungGeeignet(RandomUtils.nextBoolean());
+        obj.setAnzahlBadezimmer(RandomUtils.nextLong(1, 5));
+        obj.setAnzahlGaragenStellplaetze(RandomUtils.nextLong(0, 3));
+        obj.setAnzahlSchlafzimmer(RandomUtils.nextLong(1, 5));
+        obj.setAusstattungsqualitaet(randomValue(AusstattungsqualitaetsTyp.values()));
+        obj.setBarrierefrei(RandomUtils.nextBoolean());
+        obj.setBaujahr(RandomUtils.nextLong(1900, 2010));
+        obj.setBauphase(randomValue(BauphaseTyp.values()));
+        obj.setDenkmalschutzobjekt(RandomUtils.nextBoolean());
+        obj.setEtagenzahl(RandomUtils.nextLong(1, 10));
+        obj.setFreiAb(RANDOMIZER.getWords(3, 10));
+        obj.setGaesteWC(RandomUtils.nextBoolean());
+        obj.setGrundstuecksFlaeche(BigDecimal.valueOf(RandomUtils.nextDouble(100, 1500)));
+        obj.setHausKategorie(randomValue(HausKategorienTyp.values()));
+        obj.setHeizungsart(randomValue(HeizungsartTyp.values()));
+        obj.setJahrLetzteModernisierung(RandomUtils.nextLong(1980, 2000));
+        obj.setKeller(RandomUtils.nextBoolean());
+        obj.setMitEinliegerwohnung(RandomUtils.nextBoolean());
+        obj.setNutzflaeche(BigDecimal.valueOf(RandomUtils.nextDouble(100, 1000)));
+        obj.setObjektzustand(randomValue(ObjektZustandTyp.values()));
+        obj.setParkplatz(randomValue(StellplatzKategorieTyp.values()));
+        obj.setRollstuhlgerecht(RandomUtils.nextBoolean());
+        obj.setVermietet(RandomUtils.nextBoolean());
+        obj.setWohnflaeche(BigDecimal.valueOf(RandomUtils.nextDouble(50, 500)));
+        obj.setZimmer(BigDecimal.valueOf(RandomUtils.nextDouble(1, 10)));
 
-  obj.setKaufpreise( Is24XmlUtils.getFactory().createVermarktungWohnKaufTyp() );
-  obj.getKaufpreise().setKaufpreis( RandomUtils.nextDouble( 100000, 9999999 ) );
-  obj.getKaufpreise().setMieteinnahmenProMonat( RandomUtils.nextDouble( 5000, 50000 ) );
-  obj.getKaufpreise().setStellplatzKaufpreis( RandomUtils.nextDouble( 1000, 10000 ) );
-  obj.getKaufpreise().setWohngeld( RandomUtils.nextDouble( 500, 5000 ) );
+        obj.setBefeuerungsArt(FACTORY.createBefeuerungsArtTyp());
+        obj.getBefeuerungsArt().setOel(
+                FACTORY.createBefeuerungsArtTypOel(RandomUtils.nextBoolean()));
+        obj.getBefeuerungsArt().setGas(
+                FACTORY.createBefeuerungsArtTypGas(RandomUtils.nextBoolean()));
 
-  return Is24XmlUtils.getFactory().createHausKauf( obj );
-}
+        obj.setEnergieausweis(FACTORY.createEnergieausweisTyp());
+        obj.getEnergieausweis().setEnergieausweistyp(randomValue(EnergieausweistypTyp.values()));
+        obj.getEnergieausweis().setEnergieverbrauchskennwert(BigDecimal.valueOf(RandomUtils.nextDouble(50, 500)));
+        obj.getEnergieausweis().setWarmwasserEnthalten(RandomUtils.nextBoolean());
 
-protected static HausMiete createImmobilieHausMiete()
-{
-  // create an example real estate
-  HausMiete.Type obj = Is24XmlUtils.getFactory().createHausMieteType();
-  initImmobilie( obj );
+        obj.setKaufpreise(FACTORY.createVermarktungWohnKaufTyp());
+        obj.getKaufpreise().setKaufpreis(BigDecimal.valueOf(RandomUtils.nextDouble(100000, 9999999)));
+        obj.getKaufpreise().setMieteinnahmenProMonat(BigDecimal.valueOf(RandomUtils.nextDouble(5000, 50000)));
+        obj.getKaufpreise().setStellplatzKaufpreis(BigDecimal.valueOf(RandomUtils.nextDouble(1000, 10000)));
+        obj.getKaufpreise().setWohngeld(BigDecimal.valueOf(RandomUtils.nextDouble(500, 5000)));
 
-  obj.setAnzahlBadezimmer( RandomUtils.nextLong( 1, 5 ) );
-  obj.setAnzahlGaragenStellplaetze( RandomUtils.nextLong( 0, 3 ) );
-  obj.setAnzahlSchlafzimmer( RandomUtils.nextLong( 1, 5 ) );
-  obj.setAusstattungsqualitaet( AusstattungsqualitaetsTyp.GEHOBEN );
-  obj.setBarrierefrei( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setBaujahr( RandomUtils.nextLong( 1900, 2010 ) );
-  obj.setBetreutesWohnen( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setEinbaukueche( RandomUtils.nextInt( 0, 2 )==1);
-  obj.setEtagenzahl( RandomUtils.nextLong( 1, 10 ) );
-  obj.setFreiAb( "notes about availability" );
-  obj.setGaesteWC( RandomUtils.nextInt( 0, 2 )==1);
-  obj.setGrundstuecksFlaeche( RandomUtils.nextDouble( 100, 1500 ) );
-  obj.setHausKategorie( HausKategorienTyp.EINFAMILIENHAUS );
-  obj.setHaustiere( GenehmigungTyp.NACH_VEREINBARUNG );
-  obj.setHeizungsart( HeizungsartTyp.ZENTRALHEIZUNG );
-  obj.setJahrLetzteModernisierung( RandomUtils.nextLong( 1980, 2000 ) );
-  obj.setKeller( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setNutzflaeche( RandomUtils.nextDouble( 150, 500 ) );
-  obj.setObjektzustand( ObjektZustandTyp.GEPFLEGT );
-  obj.setParkplatz( StellplatzKategorieTyp.CARPORT );
-  obj.setRollstuhlgerecht( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.setWohnflaeche( RandomUtils.nextDouble( 50, 300 ) );
-  obj.setZimmer( RandomUtils.nextDouble( 1, 5 ) );
+        return FACTORY.createHausKauf(obj);
+    }
 
-  obj.setBefeuerungsArt( Is24XmlUtils.getFactory().createBefeuerungsArtTyp() );
-  obj.getBefeuerungsArt().setErdwaerme( Is24XmlUtils.getFactory().createBefeuerungsArtTypErdwaerme( Boolean.TRUE ) );
-  obj.getBefeuerungsArt().setPelletheizung( Is24XmlUtils.getFactory().createBefeuerungsArtTypPelletheizung( Boolean.TRUE ) );
+    /**
+     * Create an {@link HausMiete} with some example data.
+     *
+     * @return created example object
+     */
+    private static HausMiete createImmobilieHausMiete() {
+        // create an example real estate
+        HausMiete.Type obj = FACTORY.createHausMieteType();
+        initImmobilie(obj);
 
-  obj.setEnergieausweis( Is24XmlUtils.getFactory().createEnergieausweisTyp() );
-  obj.getEnergieausweis().setEnergieausweistyp( EnergieausweistypTyp.ENERGIEVERBRAUCHSKENNWERT );
-  obj.getEnergieausweis().setEnergieverbrauchskennwert( RandomUtils.nextDouble( 50, 500 ) );
-  obj.getEnergieausweis().setWarmwasserEnthalten( RandomUtils.nextInt( 0, 2 )==1 );
+        obj.setAnzahlBadezimmer(RandomUtils.nextLong(1, 5));
+        obj.setAnzahlGaragenStellplaetze(RandomUtils.nextLong(0, 3));
+        obj.setAnzahlSchlafzimmer(RandomUtils.nextLong(1, 5));
+        obj.setAusstattungsqualitaet(randomValue(AusstattungsqualitaetsTyp.values()));
+        obj.setBarrierefrei(RandomUtils.nextBoolean());
+        obj.setBaujahr(RandomUtils.nextLong(1900, 2010));
+        obj.setBetreutesWohnen(RandomUtils.nextBoolean());
+        obj.setEinbaukueche(RandomUtils.nextBoolean());
+        obj.setEtagenzahl(RandomUtils.nextLong(1, 10));
+        obj.setFreiAb(RANDOMIZER.getWords(3, 10));
+        obj.setGaesteWC(RandomUtils.nextBoolean());
+        obj.setGrundstuecksFlaeche(BigDecimal.valueOf(RandomUtils.nextDouble(100, 1500)));
+        obj.setHausKategorie(randomValue(HausKategorienTyp.values()));
+        obj.setHaustiere(randomValue(GenehmigungTyp.values()));
+        obj.setHeizungsart(randomValue(HeizungsartTyp.values()));
+        obj.setJahrLetzteModernisierung(RandomUtils.nextLong(1980, 2000));
+        obj.setKeller(RandomUtils.nextBoolean());
+        obj.setNutzflaeche(BigDecimal.valueOf(RandomUtils.nextDouble(150, 500)));
+        obj.setObjektzustand(randomValue(ObjektZustandTyp.values()));
+        obj.setParkplatz(randomValue(StellplatzKategorieTyp.values()));
+        obj.setRollstuhlgerecht(RandomUtils.nextBoolean());
+        obj.setWohnflaeche(BigDecimal.valueOf(RandomUtils.nextDouble(50, 300)));
+        obj.setZimmer(BigDecimal.valueOf(RandomUtils.nextDouble(1, 5)));
 
-  obj.setMietpreise( Is24XmlUtils.getFactory().createVermarktungWohnMieteTyp() );
-  obj.getMietpreise().setHeizkosten( RandomUtils.nextDouble( 100, 500 ) );
-  obj.getMietpreise().setHeizkostenInWarmmieteEnthalten( RandomUtils.nextInt( 0, 2 )==1 );
-  obj.getMietpreise().setKaltmiete( RandomUtils.nextDouble( 150, 1500 ) );
-  obj.getMietpreise().setKaution( "notes about deposit" );
-  obj.getMietpreise().setNebenkosten( RandomUtils.nextDouble( 50, 500 ) );
-  obj.getMietpreise().setStellplatzMiete( RandomUtils.nextDouble( 50, 500 ) );
-  obj.getMietpreise().setWarmmiete( RandomUtils.nextDouble( 250, 2500 ) );
+        obj.setBefeuerungsArt(FACTORY.createBefeuerungsArtTyp());
+        obj.getBefeuerungsArt().setErdwaerme(
+                FACTORY.createBefeuerungsArtTypErdwaerme(RandomUtils.nextBoolean()));
+        obj.getBefeuerungsArt().setPelletheizung(
+                FACTORY.createBefeuerungsArtTypPelletheizung(RandomUtils.nextBoolean()));
 
-  return Is24XmlUtils.getFactory().createHausMiete( obj );
-}
+        obj.setEnergieausweis(FACTORY.createEnergieausweisTyp());
+        obj.getEnergieausweis().setEnergieausweistyp(randomValue(EnergieausweistypTyp.values()));
+        obj.getEnergieausweis().setEnergieverbrauchskennwert(BigDecimal.valueOf(RandomUtils.nextDouble(50, 500)));
+        obj.getEnergieausweis().setWarmwasserEnthalten(RandomUtils.nextBoolean());
 
-protected static void initImmobilie( ImmobilieBaseTyp immobilie )
-{
-  immobilie.setAdressdruck( RandomUtils.nextInt( 0, 2 )==1 );
-  immobilie.setAktiveGruppen( "active groups" );
-  immobilie.setAnbieterObjektID( "123" );
-  immobilie.setAusstattung( "notes about features" );
-  immobilie.setGruppierungsID( RandomUtils.nextLong( 1, 9999 ) );
-  immobilie.setImportmodus( AktionsTyp.AKTUALISIEREN );
-  immobilie.setLage( "notes about location" );
-  immobilie.setObjektbeschreibung( "notes about the property" );
-  immobilie.setProvision( "commission" );
-  immobilie.setProvisionshinweis( "notes about commission" );
-  immobilie.setProvisionspflichtig( RandomUtils.nextInt( 0, 2 )==1 );
-  immobilie.setScoutObjektID( 456L );
-  immobilie.setSonstigeAngaben( "further notes" );
-  immobilie.setStatusHP( StatusTyp.AKTIV );
-  immobilie.setStatusIS24( StatusTyp.AKTIV );
-  immobilie.setStatusVBM( StatusTyp.INAKTIV );
-  immobilie.setUeberschrift( "title of the property" );
-  immobilie.setWaehrung( WaehrungTyp.EUR );
+        obj.setMietpreise(FACTORY.createVermarktungWohnMieteTyp());
+        obj.getMietpreise().setHeizkosten(BigDecimal.valueOf(RandomUtils.nextDouble(100, 500)));
+        obj.getMietpreise().setHeizkostenInWarmmieteEnthalten(RandomUtils.nextBoolean());
+        obj.getMietpreise().setKaltmiete(BigDecimal.valueOf(RandomUtils.nextDouble(150, 1500)));
+        obj.getMietpreise().setKaution(RANDOMIZER.getWords(3, 10));
+        obj.getMietpreise().setNebenkosten(BigDecimal.valueOf(RandomUtils.nextDouble(50, 500)));
+        obj.getMietpreise().setStellplatzMiete(BigDecimal.valueOf(RandomUtils.nextDouble(50, 500)));
+        obj.getMietpreise().setWarmmiete(BigDecimal.valueOf(RandomUtils.nextDouble(250, 2500)));
 
-  immobilie.setAdresse( Is24XmlUtils.getFactory().createImmobilienAdresseTyp() );
-  immobilie.getAdresse().setHausnummer( "1" );
-  immobilie.getAdresse().setInternationaleRegion( "Berlin" );
-  immobilie.getAdresse().setLaenderkennzeichen( ISOLaenderCodeTyp.DEU );
-  immobilie.getAdresse().setOrt( "Berlin" );
-  immobilie.getAdresse().setPostleitzahl( "12345" );
-  immobilie.getAdresse().setStrasse( "name of the street" );
+        return FACTORY.createHausMiete(obj);
+    }
 
-  immobilie.setApiSuchfelder( Is24XmlUtils.getFactory().createImmobilieBaseTypApiSuchfelder( Is24XmlUtils.getFactory().createApiSuchfelderTyp() ) );
-  immobilie.getApiSuchfelder().getValue().setApiSuchfeld1( Is24XmlUtils.getFactory().createApiSuchfelderTypApiSuchfeld1( "value1" ) );
-  immobilie.getApiSuchfelder().getValue().setApiSuchfeld2( Is24XmlUtils.getFactory().createApiSuchfelderTypApiSuchfeld2( "value2" ) );
-  immobilie.getApiSuchfelder().getValue().setApiSuchfeld3( Is24XmlUtils.getFactory().createApiSuchfelderTypApiSuchfeld3( "value3" ) );
+    /**
+     * Init common values of a property.
+     *
+     * @param immobilie property object
+     */
+    private static void initImmobilie(ImmobilieBaseTyp immobilie) {
+        immobilie.setAdressdruck(RandomUtils.nextBoolean());
+        immobilie.setAktiveGruppen(RANDOMIZER.getWords(1, 5));
+        immobilie.setAnbieterObjektID(RandomStringUtils.randomNumeric(2, 5));
+        immobilie.setAusstattung(RANDOMIZER.getWords(5, 50));
+        immobilie.setGruppierungsID(RandomUtils.nextLong(1, 9999));
+        immobilie.setImportmodus(AktionsTyp.AKTUALISIEREN);
+        immobilie.setLage(RANDOMIZER.getWords(5, 50));
+        immobilie.setObjektbeschreibung(RANDOMIZER.getWords(5, 50));
+        immobilie.setProvision(RANDOMIZER.getWords(1, 10));
+        immobilie.setProvisionshinweis(RANDOMIZER.getWords(5, 50));
+        immobilie.setProvisionspflichtig(RandomUtils.nextBoolean());
+        immobilie.setScoutObjektID(BigInteger.valueOf(RandomUtils.nextInt(1, 1000)));
+        immobilie.setSonstigeAngaben(RANDOMIZER.getWords(5, 50));
+        immobilie.setStatusHP(randomValue(StatusTyp.values()));
+        immobilie.setStatusIS24(randomValue(StatusTyp.values()));
+        immobilie.setStatusVBM(randomValue(StatusTyp.values()));
+        immobilie.setUeberschrift(RANDOMIZER.getWords(1, 5));
+        immobilie.setWaehrung(randomValue(WaehrungTyp.values()));
 
-  immobilie.setKontaktperson( Is24XmlUtils.getFactory().createKontaktAdresseTyp() );
-  immobilie.getKontaktperson().setAnrede( "addressing" );
-  immobilie.getKontaktperson().setEMail( "tester@test.org" );
-  immobilie.getKontaktperson().setHausnummer( "1" );
-  immobilie.getKontaktperson().setLaenderkennzeichen( ISOLaenderCodeTyp.DEU );
-  immobilie.getKontaktperson().setMobiltelefon( "030/123456" );
-  immobilie.getKontaktperson().setNachname( "Mustermann" );
-  immobilie.getKontaktperson().setOrt( "Berlin" );
-  immobilie.getKontaktperson().setPostleitzahl( "13125" );
-  immobilie.getKontaktperson().setStrasse( "name of the street" );
-  immobilie.getKontaktperson().setTelefax( "030/123457" );
-  immobilie.getKontaktperson().setTelefon( "030/123458" );
-  immobilie.getKontaktperson().setVorname( "Max" );
-  try
-  {
-    immobilie.getKontaktperson().setHomepage( new URL( "http://mywebsite.com" ) );
-  }
-  catch (MalformedURLException ex)
-  {}
+        immobilie.setAdresse(FACTORY.createImmobilienAdresseTyp());
+        immobilie.getAdresse().setHausnummer(RandomStringUtils.randomNumeric(1, 4));
+        immobilie.getAdresse().setInternationaleRegion(RANDOMIZER.getStateFull());
+        immobilie.getAdresse().setLaenderkennzeichen(randomValue(ISOLaenderCodeTyp.values()));
+        immobilie.getAdresse().setOrt(RANDOMIZER.getCity());
+        immobilie.getAdresse().setPostleitzahl(RANDOMIZER.getZipCode());
+        immobilie.getAdresse().setStrasse(RANDOMIZER.getWords(1, 5));
 
-  immobilie.setManuelleGeoCodierung( Is24XmlUtils.getFactory().createManuellGeoCodingTyp() );
-  immobilie.getManuelleGeoCodierung().setTermsRegion( "name of region" );
-  immobilie.getManuelleGeoCodierung().setTermsStadt( "name of city" );
-  immobilie.getManuelleGeoCodierung().setTermsStadtTeil( "name of district" );
+        immobilie.setApiSuchfelder(FACTORY.createImmobilieBaseTypApiSuchfelder(FACTORY.createApiSuchfelderTyp()));
+        immobilie.getApiSuchfelder().getValue().setApiSuchfeld1(FACTORY.createApiSuchfelderTypApiSuchfeld1("value1"));
+        immobilie.getApiSuchfelder().getValue().setApiSuchfeld2(FACTORY.createApiSuchfelderTypApiSuchfeld2("value2"));
+        immobilie.getApiSuchfelder().getValue().setApiSuchfeld3(FACTORY.createApiSuchfelderTypApiSuchfeld3("value3"));
+
+        immobilie.setKontaktperson(FACTORY.createKontaktAdresseTyp());
+        immobilie.getKontaktperson().setAnrede(RANDOMIZER.getWords(1));
+        immobilie.getKontaktperson().setEMail(RANDOMIZER.getEmail());
+        immobilie.getKontaktperson().setHausnummer(RandomStringUtils.randomNumeric(1, 4));
+        immobilie.getKontaktperson().setLaenderkennzeichen(randomValue(ISOLaenderCodeTyp.values()));
+        immobilie.getKontaktperson().setMobiltelefon(RANDOMIZER.getPhone());
+        immobilie.getKontaktperson().setNachname(RANDOMIZER.getLastName());
+        immobilie.getKontaktperson().setOrt(RANDOMIZER.getCity());
+        immobilie.getKontaktperson().setPostleitzahl(RANDOMIZER.getZipCode());
+        immobilie.getKontaktperson().setStrasse(RANDOMIZER.getWords(1, 5));
+        immobilie.getKontaktperson().setTelefax(RANDOMIZER.getPhone());
+        immobilie.getKontaktperson().setTelefon(RANDOMIZER.getPhone());
+        immobilie.getKontaktperson().setVorname(RANDOMIZER.getFirstName());
+
+        try {
+            immobilie.getKontaktperson().setHomepage(new URI("https://www.example.com"));
+        } catch (Exception ex) {
+        }
+
+        immobilie.setManuelleGeoCodierung(FACTORY.createManuellGeoCodingTyp());
+        immobilie.getManuelleGeoCodierung().setTermsRegion(RANDOMIZER.getStateFull());
+        immobilie.getManuelleGeoCodierung().setTermsStadt(RANDOMIZER.getCity());
+        immobilie.getManuelleGeoCodierung().setTermsStadtTeil(RANDOMIZER.getWords(1, 3));
+
+        int attachmentCount = RandomUtils.nextInt(3, 10);
+        for (int i = 0; i < attachmentCount; i++) {
+            MultimediaAnhangTyp attachment = FACTORY.createMultimediaAnhangTyp();
+            attachment.setAnhangArt(randomValue(MMAnhangArtenTyp.values()));
+            attachment.setDateiname("attachment-" + i + ".jpg");
+            attachment.setDateityp("jpg");
+            attachment.setTitel(RANDOMIZER.getWords(2, 10));
+            immobilie.getMultimediaAnhang().add(attachment);
+        }
+    }
+
+    /**
+     * Get a random value from an array.
+     *
+     * @param values array containing values to select from
+     * @param <T>    type of contained values
+     * @return randomly selected value
+     */
+    private static <T> T randomValue(T[] values) {
+        return (values != null && values.length > 0) ?
+                values[RandomUtils.nextInt(0, values.length)] :
+                null;
+    }
 }
 ```
 
-See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.4/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
+See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
 
 
 Writing XML in *IS24-XML* format
 --------------------------------
 
-After a `org.openestate.io.is24_xml.xml.ImmobilienTransferTyp` object was
-created, it can be converted into a `org.openestate.io.is24_xml.Is24XmlDocument`
-with the static `newDocument()` function.
+After a `org.openestate.io.is24_xml.xml.ImmobilienTransferTyp` object was created, it can be converted into a `org.openestate.io.is24_xml.Is24XmlDocument` with the static `newDocument()` function.
 
-The class `org.openestate.io.is24_xml.Is24XmlDocument` provides a `toXml()`
-function, that finally writes the contents of the `ImmobilienTransferTyp` object
-as XML into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
+The class `org.openestate.io.is24_xml.Is24XmlDocument` provides a `toXml()` function, that finally writes the contents of the `ImmobilienTransferTyp` object as XML into a `java.io.File`, `java.io.OutputStream` or `java.io.Writer`.
 
 ```java
 import java.io.File;
+import java.io.OutputStream;
+import java.io.Writer;
 import org.openestate.io.is24_xml.Is24XmlDocument;
 import org.openestate.io.is24_xml.xml.ImmobilienTransferTyp;
 
-protected static void write( ImmobilienTransferTyp transfer, File file )
-{
-  try
-  {
-    Is24XmlDocument doc = Is24XmlDocument.newDocument( transfer );
-    doc.toXml( file );
-  }
-  catch (Exception ex)
-  {
-    System.err.println( "Can't write document into a file!" );
-    System.err.println( "> " + ex.getLocalizedMessage(), ex );
-    System.exit( 1 );
-  }
+public class Is24XmlWritingExample {
+    private final static boolean PRETTY_PRINT = true;
+
+    /**
+     * Convert a {@link ImmobilienTransferTyp} to XML and write it into a {@link File}.
+     *
+     * @param transfer Java object representing the XML root element
+     * @param file     the file, where the document is written to
+     * @throws Exception if the document can't be written
+     */
+    private static void write(ImmobilienTransferTyp transfer, File file) throws Exception {
+        Is24XmlDocument
+                .newDocument(transfer)
+                .toXml(file, PRETTY_PRINT);
+    }
+
+    /**
+     * Convert a {@link ImmobilienTransferTyp} to XML and write it into an {@link OutputStream}.
+     *
+     * @param transfer Java object representing the XML root element
+     * @param output   the stream, where the document is written to
+     * @throws Exception if the document can't be written
+     */
+    private static void write(ImmobilienTransferTyp transfer, OutputStream output) throws Exception {
+        Is24XmlDocument
+                .newDocument(transfer)
+                .toXml(output, PRETTY_PRINT);
+    }
+
+    /**
+     * Convert a {@link ImmobilienTransferTyp} to XML and write it into a {@link Writer}.
+     *
+     * @param transfer Java object representing the XML root element
+     * @param output   the writer, where the document is written to
+     * @throws Exception if the document can't be written
+     */
+    private static void write(ImmobilienTransferTyp transfer, Writer output) throws Exception {
+        Is24XmlDocument
+                .newDocument(transfer)
+                .toXml(output, PRETTY_PRINT);
+    }
+
+    /**
+     * Convert a {@link ImmobilienTransferTyp} to XML and print the results to the console.
+     *
+     * @param transfer Java object representing the XML root element
+     * @throws Exception if the document can't be written
+     */
+    private static void writeToConsole(ImmobilienTransferTyp transfer) throws Exception {
+        System.out.println(
+            Is24XmlDocument
+                .newDocument(transfer)
+                .toXmlString(PRETTY_PRINT)
+        );
+    }
 }
 ```
 
-See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.4/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).
+See a full example at [`Is24XmlWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/Is24XmlWritingExample.java).

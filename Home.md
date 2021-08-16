@@ -9,7 +9,9 @@ This documentation covers the following topics:
 -   [[How to use casa.it format|Usage-CasaIT]]
 -   [[How to use daft.ie format|Usage-DaftIE]]
 -   [[How to use Filemaker format|Usage-Filemaker]]
+-   [[How to use Idealista format|Usage-Idealista]]
 -   [[How to use IDX format|Usage-IDX]]
+-   [[How to use immobar.it format|Usage-ImmobarIT]]
 -   [[How to use immobiliare.it format|Usage-ImmobiliareIT]]
 -   [[How to use ImmoXML format|Usage-ImmoXML]]
 -   [[How to use IS24-CSV format|Usage-IS24-CSV]]
@@ -18,3 +20,5 @@ This documentation covers the following topics:
 -   [[How to use OpenImmo format|Usage-OpenImmo]]
 -   [[How to use Trovit format|Usage-Trovit]]
 -   [[How to use wohnen-in-suedtirol.it format|Usage-WisIT]]
+
+We also provide [[commercial services for OpenEstate-IO|Service]].
