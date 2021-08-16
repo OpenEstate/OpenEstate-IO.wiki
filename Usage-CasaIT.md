@@ -242,9 +242,11 @@ public class CasaItWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(Container container) throws Exception {
-        System.out.println(CasaItDocument
+        System.out.println(
+            CasaItDocument
                 .newDocument(container)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

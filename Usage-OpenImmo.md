@@ -328,9 +328,11 @@ public class OpenImmoWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(Openimmo openimmo) throws Exception {
-        System.out.println(OpenImmoTransferDocument
+        System.out.println(
+            OpenImmoTransferDocument
                 .newDocument(openimmo)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

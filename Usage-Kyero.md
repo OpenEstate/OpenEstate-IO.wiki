@@ -316,9 +316,11 @@ public class KyeroWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(Root root) throws Exception {
-        System.out.println(KyeroDocument
+        System.out.println(
+            KyeroDocument
                 .newDocument(root)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

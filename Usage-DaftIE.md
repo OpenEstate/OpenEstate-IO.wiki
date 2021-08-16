@@ -326,9 +326,11 @@ public class DaftIeWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(Daft daft) throws Exception {
-        System.out.println(DaftIeDocument
+        System.out.println(
+            DaftIeDocument
                 .newDocument(daft)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

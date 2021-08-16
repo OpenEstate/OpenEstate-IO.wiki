@@ -260,9 +260,11 @@ public class TrovitWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(Trovit trovit) throws Exception {
-        System.out.println(TrovitDocument
+        System.out.println(
+            TrovitDocument
                 .newDocument(trovit)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

@@ -301,9 +301,11 @@ public class FilemakerWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(FMPXMLRESULT result) throws Exception {
-        System.out.println(FilemakerResultDocument
+        System.out.println(
+            FilemakerResultDocument
                 .newDocument(result)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

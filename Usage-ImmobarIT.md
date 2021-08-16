@@ -322,9 +322,11 @@ public class ImmobarItWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(Realestate realestate) throws Exception {
-        System.out.println(ImmobarItDocument
+        System.out.println(
+            ImmobarItDocument
                 .newDocument(realestate)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

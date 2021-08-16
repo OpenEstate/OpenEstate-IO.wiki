@@ -237,9 +237,11 @@ public class WisItWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(WIS wis) throws Exception {
-        System.out.println(WisItDocument
+        System.out.println(
+            WisItDocument
                 .newDocument(wis)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

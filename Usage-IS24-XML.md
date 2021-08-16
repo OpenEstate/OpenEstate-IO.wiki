@@ -409,9 +409,11 @@ public class Is24XmlWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(ImmobilienTransferTyp transfer) throws Exception {
-        System.out.println(Is24XmlDocument
+        System.out.println(
+            Is24XmlDocument
                 .newDocument(transfer)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

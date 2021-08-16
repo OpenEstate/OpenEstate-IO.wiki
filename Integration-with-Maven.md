@@ -58,6 +58,18 @@ Add one of the following dependencies to your project's `pom.xml` according to t
 
 <dependency>
   <groupId>org.openestate.io</groupId>
+  <artifactId>OpenEstate-IO-Idealista</artifactId>
+  <version>1.5-SNAPSHOT</version>
+</dependency>
+
+<dependency>
+  <groupId>org.openestate.io</groupId>
+  <artifactId>OpenEstate-IO-ImmobarIT</artifactId>
+  <version>1.5-SNAPSHOT</version>
+</dependency>
+
+<dependency>
+  <groupId>org.openestate.io</groupId>
   <artifactId>OpenEstate-IO-ImmobiliareIT</artifactId>
   <version>1.5-SNAPSHOT</version>
 </dependency>

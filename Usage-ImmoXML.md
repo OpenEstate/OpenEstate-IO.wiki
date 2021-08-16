@@ -305,9 +305,11 @@ public class ImmoXmlWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(Immoxml immoxml) throws Exception {
-        System.out.println(ImmoXmlDocument
+        System.out.println(
+            ImmoXmlDocument
                 .newDocument(immoxml)
-                .toXmlString(PRETTY_PRINT));
+                .toXmlString(PRETTY_PRINT)
+        );
     }
 }
 ```

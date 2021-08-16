@@ -477,8 +477,10 @@ public class IdealistaWritingExample {
      * @throws Exception if the document can't be written
      */
     private static void writeToConsole(Customer customer) throws Exception {
-        System.out.println(new IdealistaRootElement(customer)
-                .writeToString(PRETTY_PRINT));
+        System.out.println(
+            new IdealistaRootElement(customer)
+                .writeToString(PRETTY_PRINT)
+        );
     }
 }
 ```
