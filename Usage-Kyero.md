@@ -50,7 +50,7 @@ public class KyeroReadingExample {
 }
 ```
 
-See a full example at [`KyeroReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/KyeroReadingExample.java).
+See a full example at [`KyeroReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/KyeroReadingExample.java).
 
 
 Accessing XML data in *kyero.com* format
@@ -250,7 +250,7 @@ public class KyeroWritingExample {
 }
 ```
 
-See a full example at [`KyeroWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/KyeroWritingExample.java).
+See a full example at [`KyeroWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/KyeroWritingExample.java).
 
 
 Writing XML in *kyero.com* format
@@ -325,7 +325,7 @@ public class KyeroWritingExample {
 }
 ```
 
-See a full example at [`KyeroWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/KyeroWritingExample.java).
+See a full example at [`KyeroWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/KyeroWritingExample.java).
 
 
 Migrating between different *kyero.com* versions

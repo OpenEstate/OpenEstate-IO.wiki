@@ -68,7 +68,7 @@ public class OpenImmoReadingExample {
 }
 ```
 
-See a full example at [`OpenImmoReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/OpenImmoReadingExample.java).
+See a full example at [`OpenImmoReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/OpenImmoReadingExample.java).
 
 
 Accessing XML data in *OpenImmo* format
@@ -262,7 +262,7 @@ public class OpenImmoWritingExample {
 }
 ```
 
-See a full example at [`OpenImmoWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/OpenImmoWritingExample.java).
+See a full example at [`OpenImmoWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/OpenImmoWritingExample.java).
 
 
 Writing XML in *OpenImmo* format
@@ -337,7 +337,7 @@ public class OpenImmoWritingExample {
 }
 ```
 
-See a full example at [`OpenImmoWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/OpenImmoWritingExample.java).
+See a full example at [`OpenImmoWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/OpenImmoWritingExample.java).
 
 
 Migrating between different *OpenImmo* versions

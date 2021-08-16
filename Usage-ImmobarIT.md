@@ -61,7 +61,7 @@ public class ImmobarItReadingExample {
 }
 ```
 
-See a full example at [`ImmobarItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/ImmobarItReadingExample.java).
+See a full example at [`ImmobarItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/ImmobarItReadingExample.java).
 
 
 Accessing XML data in *immobar.it* format
@@ -256,7 +256,7 @@ public class ImmobarItWritingExample {
 }
 ```
 
-See a full example at [`ImmobarItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/ImmobarItWritingExample.java).
+See a full example at [`ImmobarItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/ImmobarItWritingExample.java).
 
 
 Writing XML in *immobar.it* format
@@ -331,4 +331,4 @@ public class ImmobarItWritingExample {
 }
 ```
 
-See a full example at [`ImmobarItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/ImmobarItWritingExample.java).
+See a full example at [`ImmobarItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/ImmobarItWritingExample.java).

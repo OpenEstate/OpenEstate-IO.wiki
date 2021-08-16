@@ -63,7 +63,7 @@ public class DaftIeReadingExample {
 }
 ```
 
-See a full example at [`DaftIeReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/DaftIeReadingExample.java).
+See a full example at [`DaftIeReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/DaftIeReadingExample.java).
 
 
 Accessing XML data in *daft.ie* format
@@ -260,7 +260,7 @@ public class DaftIeWritingExample {
 }
 ```
 
-See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
+See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
 
 
 Writing XML in *daft.ie* format
@@ -335,4 +335,4 @@ public class DaftIeWritingExample {
 }
 ```
 
-See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).
+See a full example at [`DaftIeWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/DaftIeWritingExample.java).

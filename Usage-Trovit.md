@@ -43,7 +43,7 @@ public class TrovitReadingExample {
 }
 ```
 
-See a full example at [`TrovitReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/TrovitReadingExample.java).
+See a full example at [`TrovitReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/TrovitReadingExample.java).
 
 
 Accessing XML data in *trovit.com* format
@@ -194,7 +194,7 @@ public class TrovitWritingExample {
 }
 ```
 
-See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
+See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
 
 
 Writing XML in *trovit.com* format
@@ -269,4 +269,4 @@ public class TrovitWritingExample {
 }
 ```
 
-See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).
+See a full example at [`TrovitWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/TrovitWritingExample.java).

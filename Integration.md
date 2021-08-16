@@ -35,7 +35,7 @@ After you've extracted the release package, you can find the following files and
 Add dependencies to your application
 ------------------------------------
 
-You need to add `lib/OpenEstate-IO-Core-1.5.jar`, the library of the format you want to implement and the libraries from `lib/3rdparty/*.jar` to the dependencies of your application.
+You need to add `lib/OpenEstate-IO-Core-1.6-SNAPSHOT.jar`, the library of the format you want to implement and the libraries from `lib/3rdparty/*.jar` to the dependencies of your application.
 
 
 Happy coding

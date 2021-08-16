@@ -48,7 +48,7 @@ public class WisItReadingExample {
 }
 ```
 
-See a full example at [`WisItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/WisItReadingExample.java).
+See a full example at [`WisItReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/WisItReadingExample.java).
 
 
 Accessing XML data in *wohnen-in-suedtirol.it* format
@@ -171,7 +171,7 @@ public class WisItWritingExample {
 }
 ```
 
-See a full example at [`WisItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/WisItWritingExample.java).
+See a full example at [`WisItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/WisItWritingExample.java).
 
 
 Writing XML in *wohnen-in-suedtirol.it* format
@@ -246,4 +246,4 @@ public class WisItWritingExample {
 }
 ```
 
-See a full example at [`WisItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/WisItWritingExample.java).
+See a full example at [`WisItWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/WisItWritingExample.java).
