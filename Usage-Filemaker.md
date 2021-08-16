@@ -83,7 +83,7 @@ public class FilemakerReadingExample {
 }
 ```
 
-See a full example at [`FilemakerReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/FilemakerReadingExample.java).
+See a full example at [`FilemakerReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/FilemakerReadingExample.java).
 
 
 Accessing XML data in *FMPXMLRESULT* format
@@ -235,7 +235,7 @@ public class FilemakerWritingExample {
 }
 ```
 
-See a full example at [`FilemakerWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/FilemakerWritingExample.java).
+See a full example at [`FilemakerWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/FilemakerWritingExample.java).
 
 
 Writing XML in *FMPXMLRESULT* format
@@ -310,4 +310,4 @@ public class FilemakerWritingExample {
 }
 ```
 
-See a full example at [`FilemakerWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/FilemakerWritingExample.java).
+See a full example at [`FilemakerWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/FilemakerWritingExample.java).

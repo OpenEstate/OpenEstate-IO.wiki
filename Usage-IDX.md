@@ -39,7 +39,7 @@ public class IdxReadingExample {
 }
 ```
 
-See a full example at [`IdxReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/IdxReadingExample.java).
+See a full example at [`IdxReadingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/IdxReadingExample.java).
 
 
 Accessing CSV data in *IDX* format
@@ -284,7 +284,7 @@ public class IdxWritingExample {
 }
 ```
 
-See a full example at [`IdxWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/IdxWritingExample.java).
+See a full example at [`IdxWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/IdxWritingExample.java).
 
 
 Writing CSV in *IDX* format
@@ -359,4 +359,4 @@ public class IdxWritingExample {
 }
 ```
 
-See a full example at [`IdxWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/develop/Examples/src/main/java/org/openestate/io/examples/IdxWritingExample.java).
+See a full example at [`IdxWritingExample.java`](https://github.com/OpenEstate/OpenEstate-IO/blob/v1.5/Examples/src/main/java/org/openestate/io/examples/IdxWritingExample.java).
